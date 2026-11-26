@@ -7,7 +7,7 @@ import { createGtmLoader } from './gtm-consent.mjs';
 
   'use strict';
 
-  const CONFIG = { CAPTURE_MODE: 'direct', eventAt: '2026-11-18T20:00:00-03:00', gtmId: 'GTM-N393KNX3', ga4Id: 'G-7M9K48M7DF' };
+  const CONFIG = { CAPTURE_MODE: 'direct', eventAt: '2026-12-05T20:00:00-03:00', gtmId: 'GTM-N393KNX3', ga4Id: 'G-7M9K48M7DF' };
 
   // Escolha de medicao feita no banner: '1' aceita, '0' recusa, ausente = ainda nao escolheu.
   const CHOICE_KEY = 'bf_measurement_choice';
