@@ -47,7 +47,7 @@ const Obrigado = () => {
           <CalendarDays className="w-8 h-8 text-blue-400 flex-shrink-0" />
           <div className="text-left">
             <div className="font-bold text-white">Próxima aula ao vivo</div>
-            <div className="font-mono text-sm text-blue-400 font-bold">QUARTA · 20H · na Geek Academy</div>
+            <div className="font-mono text-sm text-blue-400 font-bold">SÁBADO 05/12 · 20H (BRASÍLIA) · na Geek Academy</div>
           </div>
         </div>
 
@@ -56,7 +56,7 @@ const Obrigado = () => {
           {[
             { n: 1, t: "Entre no grupo", s: "É onde o link da aula vai cair", icon: <MessageCircle className="w-4 h-4" /> },
             { n: 2, t: "Ative a notificação", s: "Pra não perder o 'começando agora'", icon: <Bell className="w-4 h-4" /> },
-            { n: 3, t: "Quarta, 20h, online", s: "Vou criar um produto do zero, ao vivo", icon: <CalendarDays className="w-4 h-4" /> },
+            { n: 3, t: "Sábado 05/12, 20h, online", s: "Vou criar um produto do zero, ao vivo", icon: <CalendarDays className="w-4 h-4" /> },
           ].map((st) => (
             <div key={st.n} className="glass-card rounded-xl px-4 py-4 flex flex-col gap-2.5">
               <span className="w-9 h-9 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 font-mono font-bold flex items-center justify-center">{st.n}</span>
