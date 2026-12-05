@@ -152,7 +152,7 @@ const Captura = () => {
           <div className="max-w-2xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card border border-blue-500/40 animate-slide-up">
               <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-              <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-blue-300">Aula ao vivo grátis · Quarta 20h</span>
+              <span className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-blue-300">Aula ao vivo grátis · Sábado 05/12, 20h</span>
             </div>
 
             <h1 className="mt-6 text-[30px] leading-[1.05] sm:text-5xl md:text-6xl font-black tracking-tight text-white uppercase animate-slide-up" style={{ animationDelay: "100ms" }}>
@@ -192,6 +192,9 @@ const Captura = () => {
                 </div>
               </div>
             </div>
+
+            {/* o vídeo-convite foi gravado dizendo "quarta"; tirar junto com a próxima troca do vídeo */}
+            <p className="mt-3 text-sm sm:text-base font-bold text-yellow-300">No vídeo eu falo quarta: a data certa é sábado, 05/12, às 20h (Brasília).</p>
 
             {/* bullets estilo referência */}
             <div className="mt-7 flex flex-col gap-3 max-w-md mx-auto text-left animate-slide-up" style={{ animationDelay: "300ms" }}>
@@ -308,7 +311,7 @@ const Captura = () => {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 mb-5">
                 <ShieldCheck className="w-4 h-4 text-blue-400" /><span className="text-xs font-mono uppercase tracking-wide text-blue-300">100% grátis e ao vivo</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-3">Garanta sua vaga<br /><span className="gradient-text">na próxima quarta, 20h.</span></h2>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight mb-3">Garanta sua vaga<br /><span className="gradient-text">sábado, 05/12, às 20h.</span></h2>
               <p className="text-white/55 mb-7 max-w-md mx-auto">Entra no grupo agora. É lá que o link da aula e os avisos vão cair.</p>
               <CTAGroup origem="cta-final" />
               <div className="flex items-start gap-2.5 text-left text-sm text-red-200 bg-red-500/10 border border-red-500/40 rounded-xl px-4 py-3.5 mt-6">
