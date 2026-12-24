@@ -104,9 +104,9 @@ const itemGa4 = (value: number, offer?: string) => ({
   items: [{ item_id: 'produtor-milion-rio-2-0-blackfriday', item_name: 'Produtor Milionário 2.0', price: value, quantity: 1, ...(offer ? { item_variant: offer } : {}) }],
 });
 
-// O checkout da oferta ainda não tem pixel. Quando tiver, mude para true: o InitiateCheckout passa
-// a sair de lá e o clique vira CliqueComprar, para não contar duas vezes.
-const CHECKOUT_TEM_PIXEL = false;
+// O checkout da oferta tem o mesmo pixel desta página: o InitiateCheckout sai de lá
+// e o clique aqui é CliqueComprar, para não contar duas vezes. Sem pixel no checkout, use false.
+const CHECKOUT_TEM_PIXEL = true;
 
 // Clique em comprar: begin_checkout no GA4 e, na Meta, o evento definido acima.
 export function trackCheckoutClick({ source, value, offer }: { source: string; value: number; offer: string }) {
