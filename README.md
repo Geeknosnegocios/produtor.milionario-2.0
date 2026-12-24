@@ -53,7 +53,7 @@ Antes de produção, aplique `supabase/migrations/20261027120000_blackfriday_mea
 
 | Var | Obrigatório | Descrição |
 |---|---|---|
-| `META_CAPI_TOKEN_1637307264500445` | sim | Token da API de Conversões da página de vendas (`/`), usado por `/api/capi`. |
+| `META_CAPI_TOKEN_1627848199021741` | sim | Token da API de Conversões da página de vendas (`/`), usado por `/api/capi`. |
 | `FB_CAPI_TOKEN` | outras rotas | Token do pixel `2072830730255789`. A captura Black Friday usa o Metricageek. |
 | `FB_PIXEL_ID` | não | Troca o pixel das outras rotas. |
 | `BLACKFRIDAY_SUPABASE_URL` | sim para captura Black Friday | URL do projeto Supabase Geek Academy usado pelo endpoint server-side de leads |
@@ -142,7 +142,7 @@ Esse projeto tem **setup profissional** de tracking (CAPI + Pixel + GTM com dedu
 
 ### IDs hardcoded
 
-- **Meta Pixel:** `1637307264500445` na página de vendas (`/`), `2072830730255789` nas outras rotas. Só no domínio de produção
+- **Meta Pixel:** `1627848199021741` na página de vendas (`/`), `2072830730255789` nas outras rotas. Só no domínio de produção
 - **GTM Container:** `GTM-N393KNX3`
 - **Página anterior:** `/oferta-anterior`, com o código em `src/legado/`
 - **Pixel em `/api/capi`:** o mesmo da rota
