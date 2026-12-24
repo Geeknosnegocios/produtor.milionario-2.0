@@ -1,11 +1,13 @@
 // Meta Pixel (client) + Conversions API (server, dedup) + GTM event tracking
-// Pixel ID: 2072830730255789 (FPM2)
-// GTM ID: GTM-N393KNX3
+// Pixel: 1637307264500445 na página de vendas (/), 2072830730255789 nas outras rotas.
+// Carregado no index.html, só no domínio de produção.
+// GTM ID: GTM-N393KNX3 (GA4)
 // Client dispara fbq com {eventID}. Server (/api/capi) recebe o mesmo event_id → Meta deduplica.
 
 declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
+    __fpmTrack?: { pixel: string; uid: string; fbp: string; fbc?: string; pageViewId: string };
     dataLayer?: Record<string, unknown>[];
   }
 }
@@ -52,15 +54,23 @@ function testEventCode(): string | undefined {
   }
 }
 
+// Só existe em produção: em prévia e teste nenhum evento vai para a Meta.
+const visitante = () => (typeof window !== 'undefined' ? window.__fpmTrack : undefined);
+
 // Envia o mesmo evento server-side (CAPI) com event_id idêntico ao do pixel → dedup.
 function sendServerEvent(event_name: string, custom_data: Record<string, unknown>, event_id: string) {
+  const v = visitante();
+  // /blackfriday não carrega o pixel daqui, mas a oferta dela continua mandando pelo servidor.
+  if (!v && !(location.hostname === 'produtor.geekacademy.site' && location.pathname.startsWith('/blackfriday'))) return;
   try {
     const body = {
       event_name,
       event_id,
       event_source_url: typeof location !== 'undefined' ? location.href : undefined,
-      fbp: getCookie('_fbp'),
-      fbc: getCookie('_fbc'),
+      fbp: getCookie('_fbp') || v?.fbp,
+      fbc: getCookie('_fbc') || v?.fbc,
+      uid: v?.uid,
+      pixel: v?.pixel,
       custom_data,
       test_event_code: testEventCode(),
     };
@@ -80,6 +90,45 @@ function fireEvent(event_name: string, data: Record<string, unknown>, dataLayerE
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: dataLayerEvent, ...data });
   sendServerEvent(event_name, data, event_id);
+}
+
+// PageView do navegador sai no index.html; aqui vai o par do servidor, com o mesmo event_id.
+export function trackPageViewServer() {
+  const v = visitante();
+  if (v) sendServerEvent('PageView', {}, v.pageViewId);
+}
+
+const itemGa4 = (value: number, offer?: string) => ({
+  currency: 'BRL',
+  value,
+  items: [{ item_id: 'produtor-milion-rio-2-0-blackfriday', item_name: 'Produtor Milionário 2.0', price: value, quantity: 1, ...(offer ? { item_variant: offer } : {}) }],
+});
+
+// Clique em comprar: evento próprio na Meta e begin_checkout no GA4.
+// O InitiateCheckout da Meta fica com o checkout, para não contar duas vezes.
+export function trackCheckoutClick({ source, value, offer }: { source: string; value: number; offer: string }) {
+  const event_id = newEventId();
+  const data = { source, value, currency: 'BRL', offer };
+  safeCall(window.fbq, 'trackCustom', 'CliqueComprar', data, { eventID: event_id });
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({ event: 'begin_checkout', event_id, cta_source: source, ecommerce: itemGa4(value, offer) });
+  sendServerEvent('CliqueComprar', data, event_id);
+}
+
+// Oferta vista: ViewContent na Meta e view_item no GA4.
+export function trackOfertaVista(value: number) {
+  const data = {
+    content_name: 'Produtor Milionário 2.0',
+    content_ids: ['produtor-milion-rio-2-0-blackfriday'], // mesmo id do checkout
+    content_type: 'product',
+    value,
+    currency: 'BRL',
+  };
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ ecommerce: null });
+  window.dataLayer.push({ event: 'view_item', ecommerce: itemGa4(value) });
+  fireEvent('ViewContent', data, 'view_content');
 }
 
 export function trackInitiateCheckout(params: CheckoutEventParams) {

@@ -43,7 +43,7 @@ const ContactSection = () => {
           </h2>
 
           <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto px-4">
-            Não achou a resposta para sua dúvida sobre criar infoprodutos com IA? Fale com a gente.
+            Não achou a resposta? Fale com a gente no WhatsApp.
           </p>
 
           {/* WhatsApp Button */}

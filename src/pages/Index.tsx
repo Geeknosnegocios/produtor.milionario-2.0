@@ -1,28 +1,29 @@
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import HeroSection from "@/components/HeroSection";
 import Header from "@/components/Header";
-import ProofSection from "@/components/ProofSection";
 import Footer from "@/components/Footer";
 import FixedCTA from "@/components/FixedCTA";
 import ExitIntentModal from "@/components/ExitIntentModal";
-import { trackViewContent } from "@/lib/tracking";
+import { trackOfertaVista } from "@/lib/tracking";
+import { PRECO } from "@/lib/oferta";
+import FaixaCorrida from "@/components/pacote/FaixaCorrida";
+import CursosCarrossel from "@/components/pacote/CursosCarrossel";
 
-const ModulesSection = lazy(() => import("@/components/ModulesSection"));
+const AulasSection = lazy(() => import("@/components/pacote/AulasSection"));
 const PainPointsSection = lazy(() => import("@/components/PainPointsSection"));
-const VibeCodingSection = lazy(() => import("@/components/VibeCodingSection"));
+const EtapasSection = lazy(() => import("@/components/pacote/EtapasSection"));
 const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
-const DifferenceSection = lazy(() => import("@/components/DifferenceSection"));
 const TargetAudienceSection = lazy(() => import("@/components/TargetAudienceSection"));
-const BonusSection = lazy(() => import("@/components/BonusSection"));
-const ValueSection = lazy(() => import("@/components/ValueSection"));
-const GuaranteeSection = lazy(() => import("@/components/GuaranteeSection"));
+const LegadoSection = lazy(() => import("@/components/pacote/LegadoSection"));
+const BonusCarrossel = lazy(() => import("@/components/pacote/BonusCarrossel"));
+const PecasSection = lazy(() => import("@/components/pacote/PecasSection"));
+const OfertaSection = lazy(() => import("@/components/pacote/OfertaSection"));
+const GarantiaSection = lazy(() => import("@/components/pacote/GarantiaSection"));
 const AuthorSection = lazy(() => import("@/components/AuthorSection"));
 const FAQSection = lazy(() => import("@/components/FAQSection"));
 const ContactSection = lazy(() => import("@/components/ContactSection"));
 const CTASection = lazy(() => import("@/components/CTASection"));
-const BlackFridayBanner = lazy(() => import("@/components/BlackFridayBanner"));
-
-const CHECKOUT_URL = "https://pay.geekacademy.site/c/produtor-milion-rio-2-0-up?o=perpetuo-fpm2-0";
+const AgentesSection = lazy(() => import("@/components/pacote/AgentesSection"));
 
 const Index = () => {
   const [splineReady, setSplineReady] = useState(false);
@@ -30,7 +31,7 @@ const Index = () => {
   const exitFiredRef = useRef(false);
 
   useEffect(() => {
-    trackViewContent();
+    trackOfertaVista(PRECO);
   }, []);
 
   useEffect(() => {
@@ -64,7 +65,7 @@ const Index = () => {
   }, [exitOpen]);
 
   return (
-    <div className="min-h-screen relative isolate">
+    <div className="fpm-home min-h-screen relative isolate">
       {/* Spline animated background · global */}
       <div className="spline-container fixed inset-0 w-full h-full pointer-events-none overflow-hidden" style={{ zIndex: -1 }}>
         {splineReady && (
@@ -85,18 +86,20 @@ const Index = () => {
 
       <Header />
       <HeroSection />
-      <BlackFridayBanner />
-      <ProofSection />
+      <FaixaCorrida />
+      <CursosCarrossel />
       <Suspense fallback={<div className="min-h-[400px]" />}>
-        <ModulesSection />
         <PainPointsSection />
-        <VibeCodingSection />
+        <AgentesSection />
+        <EtapasSection />
+        <AulasSection />
+        <LegadoSection />
         <TestimonialsSection />
-        <DifferenceSection />
         <TargetAudienceSection />
-        <BonusSection />
-        <ValueSection />
-        <GuaranteeSection />
+        <PecasSection />
+        <BonusCarrossel />
+        <OfertaSection />
+        <GarantiaSection />
         <AuthorSection />
         <FAQSection />
         <ContactSection />
@@ -109,7 +112,6 @@ const Index = () => {
       <ExitIntentModal
         open={exitOpen}
         onOpenChange={setExitOpen}
-        checkoutUrl={CHECKOUT_URL}
       />
     </div>
   );

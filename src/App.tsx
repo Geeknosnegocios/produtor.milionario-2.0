@@ -15,6 +15,9 @@ import BlackFridayOferta from "./pages/BlackFridayOferta";
 import Obrigado from "./pages/Obrigado";
 import NotFound from "./pages/NotFound";
 
+// Página de vendas que ficou no ar até 24/12/2026. Carrega só na própria rota.
+const OfertaAnterior = React.lazy(() => import("./legado/pages/Index"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -34,6 +37,7 @@ const App = () => (
           <Route path="/blackfriday/oferta" element={<BlackFridayOferta />} />
           <Route path="/captura" element={<Captura />} />
           <Route path="/obrigado" element={<Obrigado />} />
+          <Route path="/oferta-anterior" element={<React.Suspense fallback={null}><OfertaAnterior /></React.Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

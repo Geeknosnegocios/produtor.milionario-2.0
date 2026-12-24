@@ -1,7 +1,11 @@
 import { useState, useEffect } from "react";
-import { Button } from "./ui/button";
-import { BookmarkButton } from "./ui/bookmark-button";
+
 import { ArrowRight, Zap } from "lucide-react";
+import { BookmarkButton } from "@/components/ui/bookmark-button";
+import { irParaCheckout } from "@/lib/checkout";
+import { PARCELA, PRECO, SEPARADO, reais } from "@/lib/oferta";
+
+const desconto = Math.round((1 - PRECO / SEPARADO) * 100);
 
 const FixedCTA = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -17,83 +21,33 @@ const FixedCTA = () => {
     };
   }, []);
 
-  const handleCTA = () => {
-    import("@/lib/tracking").then(({ trackInitiateCheckout }) => trackInitiateCheckout({ value: 247, source: 'fixed-cta' }));
-    window.open("https://pay.geekacademy.site/c/produtor-milion-rio-2-0-up?o=perpetuo-fpm2-0", "_blank");
-  };
+  const handleCTA = () => irParaCheckout("fixed-cta", { novaAba: true });
 
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-4 safe-bottom pointer-events-none">
-      {/* Backdrop fade */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/90 to-transparent backdrop-blur-sm" />
-
-      <div className="container mx-auto max-w-5xl relative z-10 pointer-events-auto">
-        <div className="relative">
-          {/* Outer glow */}
-          <div className="absolute -inset-2 bg-gradient-to-r from-blue-500/30 via-blue-400/30 to-blue-600/30 rounded-2xl blur-xl opacity-70 animate-pulse-glow"></div>
-
-          {/* Main frame */}
-          <div className="relative rounded-xl border border-blue-500/40 bg-[#0E0F11] overflow-hidden shadow-[0_0_40px_rgba(59,130,246,0.2)]">
-
-            {/* Top info bar · Black Friday */}
-            <div className="hidden md:flex bg-gradient-to-r from-orange-500/12 via-red-500/12 to-orange-500/12 border-b border-orange-500/20 px-4 py-1.5 items-center justify-center gap-3 text-[10px]">
-              <span className="text-orange-300 font-mono uppercase tracking-wider font-bold">Edição Black Friday</span>
-              <span className="text-white/40">·</span>
-              <span className="text-white/70 font-mono">
-                pacote completo por R$ 247
-              </span>
-            </div>
-
-            {/* Content row */}
-            <div className="p-3 md:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 md:gap-5">
-
-              {/* Left · Info */}
-              <div className="flex items-center gap-3 text-center sm:text-left flex-1 min-w-0">
-                {/* Icon badge */}
-                <div className="hidden sm:flex w-11 h-11 rounded-lg bg-gradient-to-br from-blue-500/20 to-blue-600/10 border border-blue-500/40 items-center justify-center flex-shrink-0 shadow-[0_0_20px_rgba(59,130,246,0.25)]">
-                  <Zap className="w-5 h-5 text-blue-300" strokeWidth={2} />
-                </div>
-
-                <div className="flex-1 min-w-0">
-                  {/* Eyebrow + viewers */}
-                  <div className="flex items-center gap-2 mb-0.5 justify-center sm:justify-start">
-                    <span className="text-[10px] sm:text-[11px] text-blue-400 uppercase font-mono tracking-[0.18em] font-bold">
-                      Produtor 2.0
-                    </span>
-                  </div>
-
-                  {/* Title */}
-                  <p className="text-sm md:text-base font-bold text-white leading-tight truncate">
-                    Produto LowTicket no ar em 1 hora
-                  </p>
-
-                  {/* Price line */}
-                  <div className="flex items-center gap-2 mt-1 justify-center sm:justify-start text-[11px] md:text-xs flex-wrap">
-                    <span className="text-white/40 line-through font-mono">R$ 5.364</span>
-                    <ArrowRight className="w-3 h-3 text-blue-400/60" />
-                    <span className="text-blue-300 font-bold font-mono">R$ 247</span>
-                    <span className="hidden sm:inline text-white/30">·</span>
-                    <span className="hidden sm:inline text-white/50 font-mono">12x R$ 20,59</span>
-                    <span className="px-1.5 py-0.5 rounded bg-blue-500/15 border border-blue-500/30 text-blue-300 font-mono text-[9px] uppercase tracking-wider font-bold">
-                      98% OFF
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right · CTA */}
-              <div className="flex-shrink-0 flex justify-center w-full sm:w-auto">
-                <BookmarkButton
-                  size="lg"
-                  onClick={handleCTA}
-                  text="QUERO AGORA"
-                  className="min-w-[220px] w-full sm:w-auto"
-                />
-              </div>
+    <div className="safe-bottom pointer-events-none fixed inset-x-0 bottom-0 z-50 bg-gradient-to-t from-[#020617] to-transparent p-2 sm:p-4">
+      <div className="pointer-events-auto mx-auto max-w-5xl overflow-hidden rounded-xl border border-blue-500/50 bg-[#081127] shadow-[0_-8px_40px_rgba(0,0,0,0.6)]">
+        <p className="hidden border-b border-blue-500/25 bg-[#0b1b32] py-1.5 text-center font-mono text-xs text-white/80 md:block">
+          <strong className="mr-3 uppercase tracking-wider text-orange-300">Pacote completo</strong>8 cursos, 11 agentes, GeekZap e 8 bônus
+        </p>
+        <div className="flex items-center justify-between gap-3 p-2.5 sm:gap-5 sm:p-4">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <span className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-blue-500/50 bg-blue-500/15 sm:flex">
+              <Zap className="h-6 w-6 text-blue-300" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="hidden truncate text-lg font-extrabold leading-tight text-white sm:block">Produtor Milionário 2.0</p>
+              <p className="flex flex-wrap items-center gap-x-2 sm:mt-1">
+                <span className="font-mono text-sm text-white/65 line-through">{reais(SEPARADO)}</span>
+                <ArrowRight className="hidden h-3.5 w-3.5 text-blue-400 sm:block" aria-hidden="true" />
+                <span className="whitespace-nowrap text-xl font-extrabold text-blue-300">R$ {PRECO}</span>
+                <span className="hidden text-sm text-white/75 lg:inline">ou {PARCELA}</span>
+                <span className="hidden rounded border border-blue-500/40 bg-blue-500/15 px-1.5 py-0.5 font-mono text-xs font-bold text-blue-200 sm:inline">{desconto}% OFF</span>
+              </p>
             </div>
           </div>
+          <BookmarkButton size="lg" onClick={handleCTA} text="QUERO AGORA" className="shrink-0 sm:min-w-[220px]" />
         </div>
       </div>
     </div>

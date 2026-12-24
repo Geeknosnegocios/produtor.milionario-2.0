@@ -1,12 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { BookmarkButton } from "@/components/ui/bookmark-button";
-import { ArrowRight, Shield, Zap, Infinity as InfinityIcon, Sparkles, CreditCard, Lock } from "lucide-react";
+import { ArrowRight, Shield, Zap, BookOpen, Sparkles, CreditCard, Lock } from "lucide-react";
+
+import { irParaCheckout } from "@/lib/checkout";
+import { agentes } from "@/lib/agentes";
 
 const CTASection = () => {
-  const handleCTA = () => {
-    import("@/lib/tracking").then(({ trackInitiateCheckout }) => trackInitiateCheckout({ value: 247, source: 'cta-section' }));
-    window.open("https://pay.geekacademy.site/c/produtor-milion-rio-2-0-up?o=perpetuo-fpm2-0", "_blank");
-  };
+  const handleCTA = () => irParaCheckout("cta-section", { novaAba: true });
 
   return (
     <section className="border-white/[0.06] border-t pt-20 pb-24 md:pt-24 md:pb-32 px-4 relative overflow-hidden">
@@ -25,58 +25,40 @@ const CTASection = () => {
 
             {/* Top info bar · factual, sem contador falsificado */}
             <div className="bg-gradient-to-r from-red-500/15 via-orange-500/15 to-red-500/15 border-b border-orange-500/20 px-4 py-2.5 flex items-center justify-center gap-3 flex-wrap text-xs">
-              <span className="text-orange-300 font-mono uppercase tracking-wider font-bold">Edição Black Friday</span>
+              <span className="text-orange-300 font-mono uppercase tracking-wider font-bold">Pacote completo</span>
               <span className="text-white/60">·</span>
-              <span className="text-white/70 font-mono">formação + Infinity Pixel + Infinity Farm + 3 meses de GeekZap</span>
+              <span className="text-white/70 font-mono">8 cursos + 3 meses de GeekZap</span>
             </div>
 
             <div className="p-6 sm:p-10 md:p-14 lg:p-16">
 
-              {/* Eyebrow */}
-              <div className="flex justify-center mb-6 animate-slide-up">
-                <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full glass border border-blue-500/40">
-                  <Sparkles className="w-4 h-4 text-blue-400" />
-                  <span className="ty-eyebrow font-bold">Sua decisão · agora</span>
-                </div>
+              {/* Equipe */}
+              <div className="mb-8 flex items-end justify-center" aria-hidden="true">
+                {[agentes.minerador, agentes.copy, agentes.geekmaster, agentes.dev, agentes.trafego].map((a, i) => (
+                  <img key={a.nome} src={a.img} alt="" width={520} height={520} loading="lazy" className={`-mx-[2%] ${i === 2 ? "w-[30%]" : "w-[21%]"}`} />
+                ))}
               </div>
 
               {/* Headline */}
               <h2 className="ty-h2 text-center mb-6 animate-slide-up" style={{ animationDelay: "100ms" }}>
-                Você Tá a <span className="text-blue-400">1 Hora</span>
+                Daqui a um mês,
                 <br className="hidden sm:block" />
-                {" "}do Seu Primeiro Produto
+                {" "}você ainda vai ter a ideia.
                 <br className="hidden md:block" />
-                {" "}<span className="text-blue-400">LowTicket No Ar</span>
+                {" "}<span className="text-blue-400">Ou vai ter o link.</span>
               </h2>
-
-              {/* Sub progression */}
-              <div className="text-center mb-10 animate-slide-up" style={{ animationDelay: "150ms" }}>
-                <div className="inline-flex items-center gap-2 sm:gap-3 flex-wrap justify-center text-sm sm:text-base lg:text-lg text-white/50 font-mono">
-                  <span>Próximo botão</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-400/60" />
-                  <span className="text-white/80">Cakto</span>
-                  <span className="text-white/30">·</span>
-                  <span>1 minuto</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-400/60" />
-                  <span className="text-white/80">Login</span>
-                  <span className="text-white/30">·</span>
-                  <span>1 hora</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-blue-400/60" />
-                  <span className="text-blue-300 font-bold">Produto vendendo</span>
-                </div>
-              </div>
 
               {/* Massive price */}
               <div className="text-center mb-3 animate-slide-up" style={{ animationDelay: "200ms" }}>
-                <p className="text-xs text-blue-400 uppercase font-mono tracking-[0.2em] mb-1">Por apenas</p>
+                
                 <div className="flex items-baseline justify-center gap-1 mb-1">
                   <span className="text-3xl sm:text-4xl text-blue-300 font-light">R$</span>
-                  <span className="text-7xl sm:text-8xl md:text-9xl font-black bg-gradient-to-br from-blue-300 via-blue-400 to-blue-600 bg-clip-text text-transparent leading-none tracking-tighter">
+                  <span className="text-7xl sm:text-8xl md:text-9xl font-extrabold text-white leading-none tracking-tight">
                     247
                   </span>
                 </div>
                 <p className="text-sm text-white/50 mt-2">
-                  ou <strong className="text-blue-300 font-mono">12x R$ 20,59</strong> sem juros
+                  ou <strong className="text-blue-300 font-mono">12x de R$ 20,67</strong>
                 </p>
               </div>
 
@@ -87,11 +69,11 @@ const CTASection = () => {
                   onClick={handleCTA}
                   text={
                     <>
-                      <span className="sm:hidden">PRODUTO EM 1 HORA</span>
-                      <span className="hidden sm:inline">QUERO MEU PRODUTO VENDENDO EM 1 HORA</span>
+                      <span className="sm:hidden">QUERO O PACOTE</span>
+                      <span className="hidden sm:inline">QUERO O PACOTE COMPLETO · R$247</span>
                     </>
                   }
-                  sub="acesso liberado em 1 minuto · garantia tripla"
+                  sub="acesso por e-mail após a aprovação"
                   className="animate-pulse-glow"
                 />
               </div>
@@ -99,10 +81,10 @@ const CTASection = () => {
               {/* 4 Feature cards · refined */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto mb-8 animate-slide-up" style={{ animationDelay: "400ms" }}>
                 {[
-                  { icon: Zap, title: "Acesso Imediato", subtitle: "Login em 1 minuto" },
-                  { icon: Shield, title: "Garantia Resultado", subtitle: "Não de reembolso" },
-                  { icon: InfinityIcon, title: "Acesso Vitalício", subtitle: "Sem renovação" },
-                  { icon: CreditCard, title: "12x R$20,59", subtitle: "Sem juros · Pix · Cartão" },
+                  { icon: Zap, title: "11 agentes", subtitle: "Para baixar e usar" },
+                  { icon: Shield, title: "7 dias", subtitle: "Para desistir" },
+                  { icon: BookOpen, title: "287 aulas", subtitle: "1 ano de acesso" },
+                  { icon: CreditCard, title: "12x de R$ 20,67", subtitle: "Ou R$ 247 à vista" },
                 ].map((feature, index) => {
                   const Icon = feature.icon;
                   return (
@@ -134,7 +116,7 @@ const CTASection = () => {
                   <span className="text-white/20">·</span>
                   <div className="flex items-center gap-1 sm:gap-1.5">
                     <Shield className="w-3 h-3 text-blue-400 flex-shrink-0" />
-                    <span>Cakto seguro</span>
+                    <span>Checkout GeekPay</span>
                   </div>
                   <span className="text-white/20">·</span>
                   <div className="flex items-center gap-1 sm:gap-1.5">
@@ -144,7 +126,7 @@ const CTASection = () => {
                   <span className="text-white/20">·</span>
                   <div className="flex items-center gap-1 sm:gap-1.5">
                     <Sparkles className="w-3 h-3 text-blue-400 flex-shrink-0" />
-                    <span>Garantia tripla</span>
+                    <span>Garantia de 7 e 30 dias</span>
                   </div>
                 </div>
               </div>
