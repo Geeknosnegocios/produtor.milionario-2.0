@@ -146,7 +146,7 @@ Esse projeto tem **setup profissional** de tracking (CAPI + Pixel + GTM com dedu
 - **GTM Container:** `GTM-N393KNX3`
 - **Página anterior:** `/oferta-anterior`, com o código em `src/legado/`
 - **Pixel em `/api/capi`:** o mesmo da rota
-- **Compra e InitiateCheckout da oferta atual:** saem do checkout, não desta página. O clique manda `CliqueComprar` (Meta) e `begin_checkout` (GA4) por `src/lib/checkout.ts`
+- **Compra e InitiateCheckout da oferta atual:** saem do checkout, não desta página. O clique manda `CliqueComprar` (Meta) e `clique_comprar` (GA4); o `begin_checkout` sai do checkout por `src/lib/checkout.ts`
 
 ### Fluxo de dedup
 
