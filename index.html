@@ -2,30 +2,50 @@
 <html lang="pt-BR">
   <head>
     <!-- Meta Pixel FPM2 -->
-    <script>if(!location.pathname.startsWith('/blackfriday')){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2072830730255789');fbq('track','PageView');}</script>
+    <script>
+      // Só no domínio de produção: prévia e teste local não sujam o pixel. /blackfriday tem consentimento próprio.
+      if (location.hostname === 'produtor.geekacademy.site' && !location.pathname.startsWith('/blackfriday')) {
+        (function () {
+          // Cookies no domínio raiz: o checkout (pay.geekacademy.site) enxerga o mesmo visitante.
+          function ler(n) { var c = document.cookie.split('; ').find(function (x) { return x.indexOf(n + '=') === 0; }); return c ? c.slice(n.length + 1) : ''; }
+          function gravar(n, v, dias) { document.cookie = n + '=' + v + '; path=/; domain=.geekacademy.site; max-age=' + dias * 86400 + '; SameSite=Lax; Secure'; }
+          var agora = Date.now(), uid = ler('geek_uid'), fbp = ler('_fbp'), fbc = ler('_fbc');
+          var clique = new URLSearchParams(location.search).get('fbclid');
+          if (!uid) { uid = crypto.randomUUID(); gravar('geek_uid', uid, 390); }
+          if (!fbp) { fbp = 'fb.1.' + agora + '.' + Math.floor(1e9 + Math.random() * 9e9); gravar('_fbp', fbp, 90); }
+          if (clique && fbc.split('.').slice(3).join('.') !== clique) { fbc = 'fb.1.' + agora + '.' + clique; gravar('_fbc', fbc, 90); }
+          // A página nova usa o pixel 1637307264500445. As outras rotas seguem no pixel de antes.
+          var pixel = location.pathname === '/' ? '1637307264500445' : '2072830730255789';
+          window.__fpmTrack = { pixel: pixel, uid: uid, fbp: fbp, fbc: fbc || undefined, pageViewId: crypto.randomUUID() };
+        })();
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', window.__fpmTrack.pixel, { external_id: window.__fpmTrack.uid });
+        fbq('track', 'PageView', {}, { eventID: window.__fpmTrack.pageViewId });
+      }
+    </script>
     <!-- End Meta Pixel FPM2 -->
     <!-- Google Tag Manager -->
-    <script>if(!location.pathname.startsWith('/blackfriday')){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N393KNX3');}</script>
+    <script>if(location.hostname==='produtor.geekacademy.site'&&!location.pathname.startsWith('/blackfriday')){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-N393KNX3');}</script>
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/brand/fpm2/fpm-icone.svg" />
     <link rel="apple-touch-icon" href="/brand/fpm2/fpm-icone-180.png" />
-    <title>Produtor Milionário 2.0 — LowTicket com Claude · 1 Hora Pra Vender</title>
-    <meta name="description" content="Seu primeiro produto LowTicket no ar em 1 hora com Claude. ChatGPT é pra todo mundo. Claude é pra produtor sério. 7 skills fazem 99% do trabalho. Por R$247." />
+    <title>Produtor Milionário 2.0: pacote completo com 11 agentes de IA</title>
+    <meta name="description" content="Mapa de 10 etapas, 11 agentes de IA e 8 cursos para colocar seu produto digital no ar, com 3 meses de GeekZap. R$ 247." />
     <meta name="author" content="Andrey Geek" />
     <link rel="canonical" href="https://produtor.geekacademy.site" />
     <meta name="theme-color" content="#020617" />
 
-    <meta property="og:title" content="Produtor Milionário 2.0 — LowTicket com Claude" />
-    <meta property="og:description" content="Da ideia ao produto LowTicket vendendo em 1 hora com Claude. 7 skills que fazem 99% do trabalho. R$247." />
+    <meta property="og:title" content="Produtor Milionário 2.0: pacote completo com 11 agentes de IA" />
+    <meta property="og:description" content="Mapa de 10 etapas, 11 agentes de IA e 8 cursos para colocar seu produto digital no ar, com 3 meses de GeekZap. R$ 247." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://produtor.geekacademy.site/brand/fpm2/fpm-og-1200x630.png" />
     <meta property="og:url" content="https://produtor.geekacademy.site" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Produtor Milionário 2.0 — LowTicket com Claude" />
-    <meta name="twitter:description" content="Da ideia ao produto LowTicket vendendo em 1 hora com Claude. R$247." />
+    <meta name="twitter:title" content="Produtor Milionário 2.0: pacote completo com 11 agentes de IA" />
+    <meta name="twitter:description" content="Mapa de 10 etapas, 11 agentes de IA e 8 cursos para colocar seu produto digital no ar, com 3 meses de GeekZap. R$ 247." />
     <meta name="twitter:image" content="https://produtor.geekacademy.site/brand/fpm2/fpm-og-1200x630.png" />
     
     <!-- Google Fonts -->

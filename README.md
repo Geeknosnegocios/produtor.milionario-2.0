@@ -53,8 +53,9 @@ Antes de produção, aplique `supabase/migrations/20261027120000_blackfriday_mea
 
 | Var | Obrigatório | Descrição |
 |---|---|---|
-| `FB_CAPI_TOKEN` | fluxos antigos | Token usado pelo relay legado da página de vendas; a captura Black Friday usa o Metricageek. |
-| `FB_PIXEL_ID` | fluxos antigos | Pixel padrão legado da página de vendas. A Black Friday lê o Pixel do workspace Metricageek. |
+| `META_CAPI_TOKEN_1637307264500445` | sim | Token da API de Conversões da página de vendas (`/`), usado por `/api/capi`. |
+| `FB_CAPI_TOKEN` | outras rotas | Token do pixel `2072830730255789`. A captura Black Friday usa o Metricageek. |
+| `FB_PIXEL_ID` | não | Troca o pixel das outras rotas. |
 | `BLACKFRIDAY_SUPABASE_URL` | sim para captura Black Friday | URL do projeto Supabase Geek Academy usado pelo endpoint server-side de leads |
 | `BLACKFRIDAY_SUPABASE_SECRET_KEY` | sim para captura Black Friday | Chave secreta Supabase server-side; nunca usar prefixo `VITE_` |
 | `QUIZGEEK_WEBHOOK_SECRET` | sim para leads do quiz BF | Mesmo segredo (32+ caracteres) cadastrado em Quiz Geek → Integrações → Webhook; valida `X-QuizGeek-Signature` em `api/quizgeek-leads.ts` |
@@ -141,9 +142,11 @@ Esse projeto tem **setup profissional** de tracking (CAPI + Pixel + GTM com dedu
 
 ### IDs hardcoded
 
-- **Meta Pixel:** `2072830730255789` (FPM2)
+- **Meta Pixel:** `1637307264500445` na página de vendas (`/`), `2072830730255789` nas outras rotas. Só no domínio de produção
 - **GTM Container:** `GTM-N393KNX3`
-- **Pixel padrão em `/api/capi`:** `2072830730255789`
+- **Página anterior:** `/oferta-anterior`, com o código em `src/legado/`
+- **Pixel em `/api/capi`:** o mesmo da rota
+- **Compra e InitiateCheckout da oferta atual:** saem do checkout, não desta página. O clique manda `CliqueComprar` (Meta) e `begin_checkout` (GA4) por `src/lib/checkout.ts`
 
 ### Fluxo de dedup
 

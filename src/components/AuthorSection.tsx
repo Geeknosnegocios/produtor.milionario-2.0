@@ -5,18 +5,18 @@ import authorGeek from "@/assets/author-geek.png";
 const features = [
   {
     icon: TrendingUp,
-    title: "+R$ 200k em 2 meses",
-    sub: "Faturamento real com infoprodutos IA",
+    title: "8 anos de digital",
+    sub: "Funis, tráfego e infoprodutos",
   },
   {
     icon: Users,
-    title: "+2.500 alunos transformados",
-    sub: "Quem aplicou o método e colocou produto no ar",
+    title: "Processo aberto",
+    sub: "A Formação mostra as etapas na ordem em que acontecem",
   },
   {
     icon: Zap,
-    title: "100% IA-first",
-    sub: "Sem agência, sem programação, sem freelancer caro",
+    title: "Produtos criados com IA",
+    sub: "Sem agência e sem programador",
   },
 ];
 
@@ -101,7 +101,7 @@ const AuthorSection = () => {
   }, [expanded]);
 
   return (
-    <section className="author-depth-section border-white/[0.06] border-t pt-24 pb-24 px-4 relative overflow-hidden">
+    <section id="author" className="author-depth-section border-white/[0.06] border-t pt-24 pb-24 px-4 relative overflow-hidden">
       <style>{`
         .author-depth-section::before {
           content: "";
@@ -180,13 +180,13 @@ const AuthorSection = () => {
                 <strong className="text-white font-medium">funis de vendas, inteligência artificial e infoprodutos</strong>.
               </p>
               <p>
-                Em menos de 2 meses, faturei <strong className="text-blue-400">R$ 200.000</strong> criando infoprodutos com IA, começando do zero. Sem equipe, sem programação, sem freelancer caro.
+                São 8 anos trabalhando com isso. Hoje crio os meus próprios produtos com IA, sem agência e sem programador.
               </p>
               <p>
-                Hoje ensino milhares a replicarem esse método e colocarem produtos no ar de forma rápida, simples e prática com IA.
+                Na Formação eu mostro esse processo na ordem em que ele acontece, com os agentes montados para cada etapa.
               </p>
               <p className="text-white text-lg font-medium pt-2">
-                Se eu consegui começando do zero, você também consegue.
+                Você segue o mapa, os agentes ajudam e a decisão é sua.
               </p>
             </div>
 
@@ -250,11 +250,11 @@ const AuthorSection = () => {
                     {/* Floating result badge */}
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3">
                       <div className="px-3 py-1.5 rounded-md bg-blue-500/20 backdrop-blur-md border border-blue-400/30">
-                        <span className="text-[10px] text-blue-300 font-mono uppercase tracking-wider font-bold">+R$200k em 2 meses</span>
+                        <span className="text-[10px] text-blue-300 font-mono uppercase tracking-wider font-bold">8 anos de digital</span>
                       </div>
                       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0a0e1a]/70 backdrop-blur-md border border-white/[0.08]">
                         <Sparkles className="w-3 h-3 text-blue-400" />
-                        <span className="text-[10px] text-white/80 font-mono">VERIFICADO</span>
+                        <span className="text-[10px] text-white/80 font-mono">GEEK ACADEMY</span>
                       </div>
                     </div>
                   </div>
@@ -276,12 +276,12 @@ const AuthorSection = () => {
                       <strong className="text-white/90 font-medium tracking-normal">8 anos</strong>
                     </div>
                     <div className="flex justify-between gap-3 pt-3 border-t border-white/[0.06] text-[11px] text-white/45 uppercase tracking-[0.08em]">
-                      <span>Alunos formados</span>
-                      <strong className="text-blue-300 font-medium tracking-normal">2.547</strong>
+                      <span>Aulas na Formação</span>
+                      <strong className="text-blue-300 font-medium tracking-normal">158</strong>
                     </div>
                     <div className="flex justify-between gap-3 pt-3 border-t border-white/[0.06] text-[11px] text-white/45 uppercase tracking-[0.08em]">
-                      <span>Avaliação</span>
-                      <strong className="text-white/90 font-medium tracking-normal">5.0 ★</strong>
+                      <span>Agentes no pacote</span>
+                      <strong className="text-white/90 font-medium tracking-normal">11</strong>
                     </div>
                   </div>
                 </div>

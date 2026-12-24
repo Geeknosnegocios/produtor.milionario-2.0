@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Button } from "./ui/button";
 import { Sparkles } from "lucide-react";
 
+import { irParaCheckout } from "@/lib/checkout";
+
 const Header = () => {
     const [isScrolled, setIsScrolled] = useState(false);
 
@@ -13,10 +15,7 @@ const Header = () => {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const handleCTA = () => {
-        import("@/lib/tracking").then(({ trackInitiateCheckout }) => trackInitiateCheckout({ value: 247, source: 'header' }));
-        window.open("https://pay.geekacademy.site/c/produtor-milion-rio-2-0-up?o=perpetuo-fpm2-0", "_blank");
-    };
+    const handleCTA = () => irParaCheckout("header", { novaAba: true });
 
     const scrollToSection = (id: string) => {
         const element = document.getElementById(id);
@@ -71,7 +70,7 @@ const Header = () => {
                         className="hidden sm:flex border-blue-500/50 text-blue-400 hover:bg-blue-500/10 hover:border-blue-500 rounded-full px-6"
                     >
                         <Sparkles className="w-4 h-4 mr-2" />
-                        R$247 · 1 hora
+                        Pacote · R$247
                     </Button>
                 </div>
             </div>

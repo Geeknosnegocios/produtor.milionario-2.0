@@ -3,49 +3,45 @@ import { HelpCircle } from "lucide-react";
 
 const faqs = [
   {
-    question: "Preciso saber programar ou usar IA avançada?",
-    answer: "Não. Os comandos fazem o trabalho. Você só copia, cola e ajusta o resultado. A aula 1.4 instala tudo no seu PC em 15 min."
+    question: "Preciso saber programar?",
+    answer: "Não. O Geek Dev escreve o código e você acompanha pelo passo a passo. Precisa ter um computador e disposição para seguir as etapas."
   },
   {
-    question: "Em quanto tempo lanço meu produto?",
-    answer: "Seguindo o método com Claude: 1 hora pra ter produto vendendo. Os 7 comandos fazem 99% do trabalho · você apenas orquestra. Aluno que executa todos os comandos sai com produto no ar."
+    question: "Em quanto tempo meu produto fica no ar?",
+    answer: "Depende do produto e do tempo que você tem. No seu primeiro, conte também com a abertura das contas e a aprovação da plataforma de pagamento, que pode demorar."
   },
   {
-    question: "Por que Claude e não ChatGPT?",
-    answer: "ChatGPT é generalista · bom pra todo mundo. Claude é especialista · IA mais avançada do mercado, criada nos EUA. Mais precisa pra copy, mais consistente pra estrutura. ChatGPT brinca. Claude entrega produto vendendo. Claude tem versão grátis (claude.ai) · você não paga nada extra."
+    question: "Vou gastar com mais alguma coisa?",
+    answer: "Sim. Os agentes usam a sua conta do ChatGPT ou do Claude, e você confere no site oficial qual plano atende. O domínio e a verba dos anúncios também são à parte. A primeira etapa mostra o que dá para deixar para depois."
   },
   {
-    question: "Quais ferramentas vou precisar?",
-    answer: "Claude grátis (claude.ai) · IA principal do método. ChatGPT grátis (opcional). Conta Cakto (grátis pra criar produto). Conta Vercel (grátis pra publicar página). Tudo está no Módulo 1."
-  },
-  {
-    question: "Funciona pra qualquer nicho?",
-    answer: "Sim. Já validamos em: emagrecimento, finanças, relacionamento, concursos, design, fitness, espiritualidade, idiomas. A skill /pesquisar-nicho mostra se seu nicho dá dinheiro AGORA."
+    question: "Serve para qualquer nicho?",
+    answer: "O método começa testando isso. Na etapa 3 você procura ofertas que já estão rodando e decide se segue ou descarta, antes de produzir."
   },
   {
     question: "Já tenho um produto. Vale a pena?",
-    answer: "Vale mais ainda. Você vai refazer copy (com IA), página (com 1 comando), criativos (17 ângulos). Aluno que já tinha produto cresceu 3-5x em 30 dias."
+    answer: "Vale se o seu problema está na oferta, na página, na medição ou no tráfego. Você pode ir direto para a etapa em que travou."
   },
   {
-    question: "R$247 cabe em quantas vezes?",
-    answer: "12x de R$20,59 sem juros no cartão. Pix à vista R$247,00. Acesso liberado em 1 minuto após confirmação."
+    question: "Dá para parcelar?",
+    answer: "Sim, em até 12x de R$ 20,67 no cartão. No Pix, R$ 247 à vista. O checkout soma R$ 0,99 de taxa de serviço."
   },
   {
-    question: "E se eu desistir nos primeiros dias?",
-    answer: "Você tem 7 dias de arrependimento garantido por lei (Art. 49 CDC). Cancela direto no painel do aluno, responde 3 perguntas, confirma pelo celular. Sem ligação. Sem perguntas. Devolução em 5 dias úteis."
+    question: "Por quanto tempo eu tenho acesso?",
+    answer: "1 ano de acesso aos cursos, com as atualizações do período. O GeekZap vale por 3 meses."
   },
   {
-    question: "E depois dos 7 dias?",
-    answer: "Garantia se estende até 30 dias COM uma condição: você executar o método. Print de instalação (Módulo 1), link da página criada (Módulo 4), print de tentativa de venda. Executou e não funcionou? Devolvemos 100%. Não executou? Não devolvemos. Aqui não tem malandragem."
+    question: "Como recebo o acesso?",
+    answer: "Por e-mail, depois que o pagamento é aprovado. Você entra em comunidade.geekacademy.site com o mesmo e-mail da compra."
   },
   {
-    question: "E se eu executar tudo e mesmo assim não vender?",
-    answer: "Aí entra a garantia mais forte: garantia de RESULTADO. NÃO devolvemos dinheiro · entregamos: Sessão 1:1 com o Geek (R$297) + Vaga gratuita na próxima Mentoria + Atualizações vitalícias. Você sai com produto vendendo, não com dinheiro de volta."
+    question: "E se eu desistir?",
+    answer: "Nos primeiros 7 dias você recebe tudo de volta, por qualquer motivo. Até 30 dias, devolvemos 100% se você executou e não funcionou: basta mostrar a instalação feita, o link da página e o registro da tentativa de venda."
   },
   {
-    question: "O acesso é vitalício mesmo?",
-    answer: "Sim. Acesso vitalício + todas as atualizações futuras inclusas. Sem mensalidade. Sem renovação. Compra uma vez, fica seu pra sempre."
-  }
+    question: "Vocês garantem que eu vou vender?",
+    answer: "Não. A venda depende da sua oferta, da sua execução e da sua verba. O que garantimos está nas três camadas desta página: 7 dias por lei, 30 dias com execução comprovada e, se você preferir, o acesso vitalício no lugar da devolução."
+  },
 ];
 
 const FAQSection = () => {
@@ -60,10 +56,10 @@ const FAQSection = () => {
             <span className="text-sm font-semibold text-blue-300">Perguntas Frequentes</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4">
-            Perguntas Frequentes · <span className="gradient-text">Tira Suas Dúvidas</span>
+            Antes de comprar, <span className="gradient-text">tire suas dúvidas</span>
           </h2>
           <p className="text-base md:text-lg text-muted-foreground">
-            sobre Claude, garantia e método PIPE-IA
+            Prazo, custos, acesso e garantia
           </p>
         </div>
 

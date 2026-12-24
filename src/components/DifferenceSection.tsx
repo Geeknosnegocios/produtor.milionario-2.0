@@ -1,17 +1,17 @@
 import { Crown, Wrench, Sparkles, Zap, Clock, DollarSign, Target, FileX, X } from "lucide-react";
 
 const otherCourses = [
-  { icon: FileX, label: "ChatGPT básico" },
-  { icon: X, label: "Prompt aleatório" },
-  { icon: Clock, label: "Resultado em 60+ dias" },
-  { icon: DollarSign, label: "R$1.997 a R$2.997" },
+  { icon: FileX, label: "Ensina a ferramenta" },
+  { icon: X, label: "Entrega prompts soltos" },
+  { icon: Clock, label: "Deixa a ordem por sua conta" },
+  { icon: DollarSign, label: "Para na aula, sem ajuda para fazer" },
 ];
 
 const produtorBenefits = [
-  { icon: Sparkles, label: "Claude · IA premium dos americanos" },
-  { icon: Zap, label: "7 comandos automatizados" },
-  { icon: Target, label: "Produto LowTicket no ar em 1 hora" },
-  { icon: Crown, label: "R$247 LowTicket vs R$1.997+ outros" },
+  { icon: Sparkles, label: "Mapa com 10 etapas e checklist" },
+  { icon: Zap, label: "11 agentes para baixar" },
+  { icon: Target, label: "Cada etapa termina com algo pronto" },
+  { icon: Crown, label: "8 cursos e o GeekZap no mesmo preço" },
 ];
 
 const DifferenceSection = () => {
@@ -25,11 +25,11 @@ const DifferenceSection = () => {
         <div className="text-center mb-16 animate-slide-up max-w-3xl mx-auto">
           <p className="ty-eyebrow mb-4">[ DIFERENCIAL ]</p>
           <h2 className="ty-h2 mb-6">
-            Outros cursos ensinam IA.<br />
-            <span className="text-blue-400">Aqui você USA IA pra entregar produto.</span>
+            Curso de IA ensina a ferramenta.<br />
+            <span className="text-blue-400">Aqui você usa a IA para terminar o produto.</span>
           </h2>
           <p className="ty-lead">
-            Diferença entre quem coleciona ferramenta e quem coloca produto vendendo.
+            A diferença é ter alguém dizendo o próximo passo.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ const DifferenceSection = () => {
           <div className="lg:col-span-5 relative rounded-[28px] border border-white/[0.08] bg-[#0E0F11] p-6 sm:p-8 hover:border-white/15 transition-colors duration-500 h-full flex flex-col">
             <span className="absolute -top-4 left-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/15 bg-[#0E0F11] text-xs sm:text-sm text-white/50 font-mono tracking-tight">
               <span className="w-1.5 h-1.5 rounded-full bg-white/30"></span>
-              CURSOS COMUNS
+              CURSO COMUM
             </span>
 
             {/* Visual: faded chatgpt window */}
@@ -50,7 +50,7 @@ const DifferenceSection = () => {
                   <div className="w-2 h-2 rounded-full bg-white/15"></div>
                   <div className="w-2 h-2 rounded-full bg-white/15"></div>
                   <div className="w-2 h-2 rounded-full bg-white/15"></div>
-                  <span className="ml-2 text-white/30 text-[9px]">chatgpt-curso-generico.txt</span>
+                  <span className="ml-2 text-white/30 text-[9px]">curso-de-ia.txt</span>
                 </div>
                 <div className="space-y-1.5">
                   <p className="text-white/30">Aula 47: "Como usar prompt..."</p>
@@ -59,7 +59,7 @@ const DifferenceSection = () => {
                   <p className="text-white/30">Aula 50: "Faz exercício X..."</p>
                   <p className="text-white/30">Aula 51: "Quem sabe um dia..."</p>
                   <p className="text-white/30 mt-2">Você: <span className="text-white/40">anota e esquece</span></p>
-                  <p className="text-white/30 italic mt-1">Resultado: <span className="text-white/40 line-through">algum dia</span></p>
+                  <p className="text-white/30 italic mt-1">Resultado: <span className="text-white/40 line-through">anotações</span></p>
                 </div>
               </div>
             </div>
@@ -70,8 +70,8 @@ const DifferenceSection = () => {
                 <Wrench className="w-5 h-5 text-white/40" />
               </div>
               <div>
-                <h3 className="text-2xl sm:text-3xl text-white/70 font-light tracking-tight">Outros cursos</h3>
-                <p className="text-sm text-white/40 mt-1">Ensinam ferramentas, não resultados</p>
+                <h3 className="text-2xl sm:text-3xl text-white/70 font-light tracking-tight">Curso comum</h3>
+                <p className="text-sm text-white/40 mt-1">Você assiste e decide a ordem sozinho</p>
               </div>
             </div>
 
@@ -91,7 +91,7 @@ const DifferenceSection = () => {
             </div>
 
             <div className="mt-5 pt-4 border-t border-white/[0.06]">
-              <span className="text-xs text-white/40 font-mono">RESULTADO TÍPICO: <span className="text-white/30 line-through">talvez um dia</span></span>
+              <span className="text-xs text-white/40 font-mono">VOCÊ TERMINA COM: <span className="text-white/30 line-through">anotações</span></span>
             </div>
           </div>
 
@@ -112,17 +112,15 @@ const DifferenceSection = () => {
                   <div className="w-2 h-2 rounded-full bg-red-400/40"></div>
                   <div className="w-2 h-2 rounded-full bg-yellow-400/40"></div>
                   <div className="w-2 h-2 rounded-full bg-blue-400/80"></div>
-                  <span className="ml-2 text-blue-400/80 text-[9px]">claude · 7-skills.live</span>
-                  <span className="ml-auto px-1.5 py-0.5 bg-blue-500/15 border border-blue-500/30 rounded text-blue-300 text-[8px]">LIVE</span>
+                  <span className="ml-2 text-blue-400/80 text-[9px]">geekmaster.txt</span>
+                  <span className="ml-auto px-1.5 py-0.5 bg-blue-500/15 border border-blue-500/30 rounded text-blue-300 text-[8px]">EXEMPLO</span>
                 </div>
                 <div className="space-y-1.5">
-                  <p className="text-white/50">$ /pesquisar-nicho · "renda extra"</p>
-                  <p className="text-blue-400">▸ 8 nichos quentes encontrados <span className="text-white/30">[30s]</span></p>
-                  <p className="text-white/50">$ /AGENTE-PAGINA · gerando...</p>
-                  <p className="text-blue-400">▸ HTML completo · página deployada <span className="text-white/30">[5min]</span></p>
-                  <p className="text-white/50">$ /cakto-setup · funil ativo</p>
-                  <p className="text-blue-400">▸ Checkout funcionando · pixel ok <span className="text-white/30">[30min]</span></p>
-                  <p className="text-blue-300 mt-1.5">▸ Status: <span className="text-blue-400 font-bold">PRODUTO NO AR</span> <span className="animate-pulse">▮</span></p>
+                  <p className="text-white/50">Você: "já escolhi o nicho"</p>
+                  <p className="text-blue-400">▸ Próxima: etapa 4, oferta <span className="text-white/30">[Copy]</span></p>
+                  <p className="text-white/50">Você: "a copy está aprovada"</p>
+                  <p className="text-blue-400">▸ Próxima: etapa 5, produto <span className="text-white/30">[Dev]</span></p>
+                  <p className="text-blue-300 mt-1.5">▸ Campanha: <span className="text-blue-400 font-bold">PAUSADA ATÉ VOCÊ APROVAR</span> <span className="animate-pulse">▮</span></p>
                 </div>
               </div>
             </div>
@@ -134,7 +132,7 @@ const DifferenceSection = () => {
               </div>
               <div>
                 <h3 className="text-2xl sm:text-3xl text-white font-medium tracking-tight">Produtor Milionário 2.0</h3>
-                <p className="text-sm text-blue-400 font-mono mt-1">LowTicket com Claude · método PIPE-IA</p>
+                <p className="text-sm text-blue-400 font-mono mt-1">Mapa, agentes e aulas na mesma ordem</p>
               </div>
             </div>
 
@@ -154,8 +152,8 @@ const DifferenceSection = () => {
             </div>
 
             <div className="mt-5 pt-4 border-t border-blue-500/20 z-10 relative flex items-center justify-between">
-              <span className="text-xs text-blue-400 font-mono">RESULTADO REAL</span>
-              <span className="text-sm text-blue-300 font-mono">1 hora · primeira venda no mesmo dia</span>
+              <span className="text-xs text-blue-400 font-mono">VOCÊ TERMINA COM</span>
+              <span className="text-sm text-blue-300 font-mono">um link no ar</span>
             </div>
           </div>
         </div>
@@ -163,7 +161,7 @@ const DifferenceSection = () => {
         {/* Bottom line */}
         <div className="text-center mt-12 animate-slide-up" style={{ animationDelay: "300ms" }}>
           <p className="text-base md:text-lg text-white/50 tracking-tight">
-            <span className="text-blue-400 font-medium">Método certo + ferramenta certa</span> = produto no ar antes do café esfriar.
+            <span className="text-blue-400 font-medium">O mapa dá a ordem</span>, os agentes fazem com você.
           </p>
         </div>
       </div>

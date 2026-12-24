@@ -81,5 +81,5 @@ Landing page de venda (Vite + React + TS) do curso **Produtor Milionário 2.0**,
 ## Env vars
 
 - Frontend: `VITE_SUPABASE_URL` (obrigatório)
-- Vercel: `FB_CAPI_TOKEN` (obrigatório pro CAPI funcionar)
+- Vercel: `META_CAPI_TOKEN_1637307264500445` (obrigatório pro CAPI funcionar)
 - Ver README pra detalhes

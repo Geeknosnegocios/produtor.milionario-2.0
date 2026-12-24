@@ -26,9 +26,9 @@ const Footer = () => {
                 height={350}
               />
             </div>
-            <p className="text-sm text-blue-400 mb-2">LowTicket com Claude</p>
+            <p className="text-sm text-blue-400 mb-2">8 cursos + 3 meses de GeekZap</p>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              Da ideia ao produto LowTicket vendendo em 1 hora com Claude.
+              Da ideia ao produto no ar, com um mapa e 11 agentes de IA.
             </p>
             <Button onClick={handleWhatsApp} variant="glass" className="gap-2">
               <MessageCircle className="w-4 h-4" />
@@ -112,7 +112,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-green-400/50" />
-                Garantia de Resultado (Tripla)
+                Garantia de 7 e 30 dias
               </li>
             </ul>
           </div>
@@ -121,7 +121,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="pt-8 border-t border-white/5 text-center">
           <p className="text-muted-foreground text-sm">
-            © {currentYear} Produtor Milionário 2.0 · LowTicket com Claude · Geek Academy. Todos os direitos reservados.
+            © {currentYear} Produtor Milionário 2.0 · Geek Academy. Todos os direitos reservados.
           </p>
           <p className="mt-3 text-xs text-muted-foreground/70 max-w-3xl mx-auto">
             Os resultados apresentados são individuais e podem variar conforme dedicação, execução do método e contexto pessoal.
