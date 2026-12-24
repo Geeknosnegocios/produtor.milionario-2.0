@@ -1,5 +1,5 @@
 // Meta Pixel (client) + Conversions API (server, dedup) + GTM event tracking
-// Pixel: 1637307264500445 na página de vendas (/), 2072830730255789 nas outras rotas.
+// Pixel: 1627848199021741 na página de vendas (/), 2072830730255789 nas outras rotas.
 // Carregado no index.html, só no domínio de produção.
 // GTM ID: GTM-N393KNX3 (GA4)
 // Client dispara fbq com {eventID}. Server (/api/capi) recebe o mesmo event_id → Meta deduplica.
@@ -104,16 +104,25 @@ const itemGa4 = (value: number, offer?: string) => ({
   items: [{ item_id: 'produtor-milion-rio-2-0-blackfriday', item_name: 'Produtor Milionário 2.0', price: value, quantity: 1, ...(offer ? { item_variant: offer } : {}) }],
 });
 
-// Clique em comprar: evento próprio na Meta e begin_checkout no GA4.
-// O InitiateCheckout da Meta fica com o checkout, para não contar duas vezes.
+// O checkout da oferta ainda não tem pixel. Quando tiver, mude para true: o InitiateCheckout passa
+// a sair de lá e o clique vira CliqueComprar, para não contar duas vezes.
+const CHECKOUT_TEM_PIXEL = false;
+
+// Clique em comprar: begin_checkout no GA4 e, na Meta, o evento definido acima.
 export function trackCheckoutClick({ source, value, offer }: { source: string; value: number; offer: string }) {
   const event_id = newEventId();
-  const data = { source, value, currency: 'BRL', offer };
-  safeCall(window.fbq, 'trackCustom', 'CliqueComprar', data, { eventID: event_id });
+  const data = {
+    source, value, currency: 'BRL', offer,
+    content_name: 'Produtor Milionário 2.0',
+    content_ids: ['produtor-milion-rio-2-0-blackfriday'],
+    content_type: 'product',
+  };
+  const evento = CHECKOUT_TEM_PIXEL ? 'CliqueComprar' : 'InitiateCheckout';
+  safeCall(window.fbq, CHECKOUT_TEM_PIXEL ? 'trackCustom' : 'track', evento, data, { eventID: event_id });
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ ecommerce: null });
   window.dataLayer.push({ event: 'begin_checkout', event_id, cta_source: source, ecommerce: itemGa4(value, offer) });
-  sendServerEvent('CliqueComprar', data, event_id);
+  sendServerEvent(evento, data, event_id);
 }
 
 // Oferta vista: ViewContent na Meta e view_item no GA4.

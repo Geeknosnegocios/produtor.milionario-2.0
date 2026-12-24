@@ -1,12 +1,12 @@
 // Meta Conversions API (CAPI) — server-side event relay
-// Página de vendas (/): pixel 1637307264500445, env META_CAPI_TOKEN_1637307264500445 (secreto).
+// Página de vendas (/): pixel 1627848199021741, env META_CAPI_TOKEN_1627848199021741 (secreto).
 // Outras rotas: pixel 2072830730255789, env FB_CAPI_TOKEN (secreto) e FB_PIXEL_ID (opcional).
 // Cliente envia event_id igual ao do pixel → Meta deduplica (1 evento, não 2).
 
 import { createHash } from "node:crypto";
 
 const GRAPH_VERSION = "v26.0";
-const PIXEL_VENDAS = "1637307264500445";
+const PIXEL_VENDAS = "1627848199021741";
 const PIXEL_ANTERIOR = "2072830730255789";
 // Compra e InitiateCheckout saem do checkout; aqui só os eventos da página.
 const EVENTOS = ["PageView", "ViewContent", "Lead", "InitiateCheckout", "CliqueComprar"];
