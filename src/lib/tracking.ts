@@ -8,7 +8,7 @@ declare global {
   interface Window {
     fbq?: (...args: unknown[]) => void;
     __fpmTrack?: { pixel: string; uid: string; fbp: string; fbc?: string; pageViewId: string };
-    dataLayer?: Record<string, unknown>[];
+    dataLayer?: unknown[];
   }
 }
 
@@ -98,6 +98,14 @@ export function trackPageViewServer() {
   if (v) sendServerEvent('PageView', {}, v.pageViewId);
 }
 
+// Eventos do GA4 pela tag que o GTM já publica: não precisam de tag nova no GTM.
+const GA4_ID = 'G-7M9K48M7DF';
+function ga4(..._args: [command: 'event', name: string, params: Record<string, unknown>]) {
+  window.dataLayer = window.dataLayer || [];
+  // eslint-disable-next-line prefer-rest-params -- o GTM exige o objeto arguments, não um array
+  window.dataLayer.push(arguments);
+}
+
 const itemGa4 = (value: number, offer?: string) => ({
   currency: 'BRL',
   value,
@@ -108,7 +116,7 @@ const itemGa4 = (value: number, offer?: string) => ({
 // e o clique aqui é CliqueComprar, para não contar duas vezes. Sem pixel no checkout, use false.
 const CHECKOUT_TEM_PIXEL = true;
 
-// Clique em comprar: begin_checkout no GA4 e, na Meta, o evento definido acima.
+// Clique em comprar: clique_comprar no GA4 (o begin_checkout sai do checkout) e, na Meta, o evento acima.
 export function trackCheckoutClick({ source, value, offer }: { source: string; value: number; offer: string }) {
   const event_id = newEventId();
   const data = {
@@ -119,9 +127,7 @@ export function trackCheckoutClick({ source, value, offer }: { source: string; v
   };
   const evento = CHECKOUT_TEM_PIXEL ? 'CliqueComprar' : 'InitiateCheckout';
   safeCall(window.fbq, CHECKOUT_TEM_PIXEL ? 'trackCustom' : 'track', evento, data, { eventID: event_id });
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ ecommerce: null });
-  window.dataLayer.push({ event: 'begin_checkout', event_id, cta_source: source, ecommerce: itemGa4(value, offer) });
+  ga4('event', 'clique_comprar', { cta_source: source, ...itemGa4(value, offer), send_to: GA4_ID });
   sendServerEvent(evento, data, event_id);
 }
 
@@ -134,9 +140,7 @@ export function trackOfertaVista(value: number) {
     value,
     currency: 'BRL',
   };
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ ecommerce: null });
-  window.dataLayer.push({ event: 'view_item', ecommerce: itemGa4(value) });
+  ga4('event', 'view_item', { ...itemGa4(value), send_to: GA4_ID });
   fireEvent('ViewContent', data, 'view_content');
 }
 
