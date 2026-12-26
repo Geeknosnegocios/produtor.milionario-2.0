@@ -11,7 +11,7 @@ export const PACOTE_ATE = "";
 
 // Micro VSL do topo. Para trocar: o id do YouTube, a duração e o formato ("horizontal" ou "vertical").
 export const MICRO_VSL: { id: string; duracao: string; formato: "horizontal" | "vertical" } = {
-  id: "8MSb3SIFZm4", // provisório: VSL atual, até a micro VSL ficar pronta
+  id: "W_IUo_4jUhc", // VSL do pacote, 7:04, não listada no Geek nos Negócios (26/12/2026)
   duracao: "7 min",
   formato: "horizontal",
 };
