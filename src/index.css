@@ -450,8 +450,15 @@ html {
 [data-pausado="true"] :is(.fpm-flutua, .fpm-respira) { animation-play-state: paused; }
 @keyframes fpm-caixa { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 .fpm-caixa { animation: fpm-caixa 6s ease-in-out infinite; }
-@keyframes fpm-play { 0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(239,68,68,0.55); } 50% { transform: scale(1.07); box-shadow: 0 0 64px rgba(239,68,68,1); } }
-.fpm-play { animation: fpm-play 1.2s ease-in-out infinite; } @media (prefers-reduced-motion: reduce) { .fpm-play { animation: none; } }
+@keyframes fpm-play { 0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(239,68,68,0.5); } 50% { transform: scale(1.1); box-shadow: 0 0 80px rgba(239,68,68,1); } }
+@keyframes fpm-onda { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.75); opacity: 0; } }
+@keyframes fpm-pisca { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes fpm-brilho { 0%, 45% { transform: translateX(-130%) skewX(-18deg); } 100% { transform: translateX(330%) skewX(-18deg); } }
+.fpm-play { animation: fpm-play 1.1s ease-in-out infinite; }
+.fpm-onda { animation: fpm-onda 1.6s ease-out infinite; }
+.fpm-pisca { animation: fpm-pisca 1.1s ease-in-out infinite; }
+.fpm-brilho { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); animation: fpm-brilho 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fpm-play, .fpm-pisca { animation: none; } .fpm-onda, .fpm-brilho { display: none; } }
 @keyframes fpm-estrelas { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .fpm-estrelas { animation: fpm-estrelas 1.1s ease-out .4s both; }
 @keyframes fpm-gira { to { transform: rotate(360deg); } }

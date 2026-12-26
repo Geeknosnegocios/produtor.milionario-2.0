@@ -38,11 +38,13 @@ const MicroVsl = () => {
           >
             <img src={capa} alt="" width={1280} height={720} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
             <video src={previa} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
-            <span className="absolute inset-0 bg-[#020617]/35 transition-colors duration-300 group-hover:bg-[#020617]/20" />
+            <span className="absolute inset-0 bg-black/60 transition-colors duration-300 group-hover:bg-black/45" />
             <span className="absolute left-1/2 top-1/2 h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 sm:h-[168px] sm:w-[168px]">
-              <span className="absolute inset-0 animate-ping rounded-2xl bg-red-500/45 motion-reduce:hidden" />
-              <span className="fpm-play absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl border-2 border-red-300/80 bg-gradient-to-br from-red-500 via-red-600 to-orange-500 text-white sm:gap-2">
-                <Play className="ml-1 h-9 w-9 fill-white sm:h-14 sm:w-14" aria-hidden="true" />
+              <span className="fpm-onda absolute inset-0 rounded-2xl bg-red-500/60" />
+              <span className="fpm-onda absolute inset-0 rounded-2xl bg-red-500/60" style={{ animationDelay: "-0.8s" }} />
+              <span className="fpm-play absolute inset-0 flex overflow-hidden flex-col items-center justify-center gap-1 rounded-2xl border-2 border-red-300/80 bg-gradient-to-br from-red-500 via-red-600 to-orange-500 text-white sm:gap-2">
+                <span className="fpm-brilho absolute inset-y-0 left-0 w-1/2" />
+                <Play className="fpm-pisca ml-1 h-9 w-9 fill-white sm:h-14 sm:w-14" aria-hidden="true" />
                 <span className="text-center text-xs font-black uppercase leading-tight tracking-wide sm:text-base">Dê play<br />agora</span>
                 <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase sm:text-xs">
                   <Volume2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
