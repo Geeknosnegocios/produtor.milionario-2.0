@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Play, Sparkles, Zap } from "lucide-react";
+import { Play, Sparkles, Volume2, Zap } from "lucide-react";
 import { MICRO_VSL } from "@/lib/oferta";
 import { agentes } from "@/lib/agentes";
-import andrey from "@/assets/andrey-hero.webp";
+import capa from "@/assets/vsl/capa.webp";
+import previa from "@/assets/vsl/previa.mp4";
 
 const vertical = MICRO_VSL.formato === "vertical";
 
@@ -11,7 +12,8 @@ const caixas = [
   { Icone: Sparkles, valor: "1 hora", texto: "da ideia ao caixa", lugar: "-bottom-7 left-2 lg:bottom-[14%] lg:-left-8", atraso: "-3s" },
 ];
 
-// Player do topo. O YouTube só carrega depois do clique.
+// Player do topo. Antes do clique, os primeiros 30 s da VSL rodam sem som atrás do play.
+// O YouTube só carrega depois do clique e começa do início, com som.
 const MicroVsl = () => {
   const [tocando, setTocando] = useState(false);
 
@@ -34,14 +36,21 @@ const MicroVsl = () => {
             aria-label={`Assistir ao vídeo, ${MICRO_VSL.duracao}`}
             className="group absolute inset-0 h-full w-full overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-300"
           >
-            <span className="fpm-palco absolute inset-0" />
-            <img src={andrey} alt="" width={850} height={1000} fetchPriority="high" className={`absolute bottom-0 max-w-none ${vertical ? "left-1/2 h-[72%] w-auto -translate-x-1/2" : "left-[-3%] h-[96%] w-auto"}`} />
-            <span className={`absolute flex flex-col items-center gap-3 ${vertical ? "inset-x-0 bottom-[8%]" : "right-[13%] top-1/2 -translate-y-1/2"}`}>
-              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-red-600 shadow-[0_14px_30px_rgba(0,0,0,0.5)] transition-transform duration-300 group-hover:scale-110 sm:h-28 sm:w-28">
-                <Play className="ml-1 h-9 w-9 fill-white text-white sm:h-12 sm:w-12" aria-hidden="true" />
+            <img src={capa} alt="" width={1280} height={720} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
+            <video src={previa} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+            <span className="absolute inset-0 bg-black/60 transition-colors duration-300 group-hover:bg-black/45" />
+            <span className="absolute left-1/2 top-1/2 h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 sm:h-[168px] sm:w-[168px]">
+              <span className="fpm-onda absolute inset-0 rounded-2xl bg-red-500/60" />
+              <span className="fpm-onda absolute inset-0 rounded-2xl bg-red-500/60" style={{ animationDelay: "-0.8s" }} />
+              <span className="fpm-play absolute inset-0 flex overflow-hidden flex-col items-center justify-center gap-1 rounded-2xl border-2 border-red-300/80 bg-gradient-to-br from-red-500 via-red-600 to-orange-500 text-white sm:gap-2">
+                <span className="fpm-brilho absolute inset-y-0 left-0 w-1/2" />
+                <Play className="fpm-pisca ml-1 h-9 w-9 fill-white sm:h-14 sm:w-14" aria-hidden="true" />
+                <span className="text-center text-xs font-black uppercase leading-tight tracking-wide sm:text-base">Dê play<br />agora</span>
+                <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-bold uppercase sm:text-xs">
+                  <Volume2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+                  {MICRO_VSL.duracao} · com som
+                </span>
               </span>
-              <span className="text-lg font-bold leading-tight text-white sm:text-2xl">Dê o play</span>
-              <span className="-mt-2 text-sm text-white/85 sm:text-base">{MICRO_VSL.duracao}, com som</span>
             </span>
           </button>
         )}
@@ -57,9 +66,9 @@ const MicroVsl = () => {
               </div>
             </div>
           ))}
-          <img src={agentes.minerador.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[34%] left-[2%] hidden w-[27%] lg:block" />
-          <img src={agentes.geekmaster.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[40%] left-[36%] hidden w-[29%] lg:block" />
-          <img src={agentes.trafego.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[34%] right-[2%] hidden w-[27%] lg:block" />
+          <img src={agentes.minerador.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[43%] left-[2%] hidden w-[27%] lg:block" />
+          <img src={agentes.geekmaster.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[48%] left-[36%] hidden w-[29%] lg:block" />
+          <img src={agentes.trafego.img} alt="" width={520} height={520} className="pointer-events-none absolute -bottom-[43%] right-[2%] hidden w-[27%] lg:block" />
         </>
       )}
     </div>
