@@ -10,7 +10,7 @@ type CartaoProps = { etiqueta?: string; rodape: string; nome: string; texto: str
 
 // Cartão da página da Black Friday: arte sangrando no fundo e texto embaixo.
 export const CartaoGeek = ({ etiqueta, rodape, nome, texto, children, className }: CartaoProps) => (
-  <article className={cn("group relative h-[430px] overflow-hidden rounded-[18px] border border-[#28466f] bg-[#071225] transition-colors duration-300 hover:border-blue-400 sm:h-[470px]", className)}>
+  <article className={cn("group relative h-[390px] overflow-hidden rounded-[18px] border border-[#28466f] bg-[#071225] transition-colors duration-300 hover:border-blue-400 sm:h-[470px]", className)}>
     {children}
     <div className="fpm-sombra absolute inset-0" />
     {etiqueta && <p className="absolute left-6 top-6 font-mono text-xs font-bold uppercase tracking-wider text-blue-100">{etiqueta}</p>}
@@ -24,15 +24,14 @@ export const CartaoGeek = ({ etiqueta, rodape, nome, texto, children, className 
 
 type Props = { rotulo: string; titulo: ReactNode; texto: string; itens: { id: string; conteudo: ReactNode }[]; sentido?: "forward" | "backward" };
 
-// Anda sem parar. Pausa no botão, com o mouse em cima ou ao arrastar.
+// Anda sem parar. Pausa com o mouse em cima ou ao arrastar.
 const CarrosselVertical = ({ rotulo, titulo, texto, itens, sentido = "forward" }: Props) => {
   const [ref, embla] = useEmblaCarousel({ loop: true, align: "start" }, [
     AutoScroll({ playOnInit: false, speed: 1, direction: sentido, startDelay: 0, stopOnInteraction: true, stopOnMouseEnter: false, stopOnFocusIn: false }),
   ]);
   const [atual, setAtual] = useState(0);
-  const [pausado, setPausado] = useState(false);
   const [emUso, setEmUso] = useState(false);
-  const andando = !pausado && !emUso;
+  const andando = !emUso;
 
   useEffect(() => {
     if (!embla) return;
@@ -61,7 +60,7 @@ const CarrosselVertical = ({ rotulo, titulo, texto, itens, sentido = "forward" }
   const botao = "flex h-12 min-w-12 items-center justify-center rounded-lg border border-[#31537f] bg-[#0b1b32] font-bold text-blue-100 transition-colors hover:border-blue-400 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300";
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6" data-pausado={pausado}>
+    <div className="mx-auto max-w-7xl px-4 sm:px-6">
       <div className="mb-10 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
         <div>
           <h2 className="ty-h2 max-w-4xl">{titulo}</h2>
@@ -71,9 +70,6 @@ const CarrosselVertical = ({ rotulo, titulo, texto, itens, sentido = "forward" }
           <span className="mr-auto font-mono font-bold tabular-nums text-blue-100 lg:mr-3">
             {dois(atual + 1)} <span className="text-[#7f97b8]">/</span> {dois(itens.length)}
           </span>
-          <button type="button" aria-pressed={pausado} onClick={() => setPausado(!pausado)} className={`${botao} min-w-[92px] px-4 text-sm`}>
-            {pausado ? "Retomar" : "Pausar"}
-          </button>
           <button type="button" aria-label="Anterior" onClick={() => ir(() => embla?.scrollPrev())} className={botao}>
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>

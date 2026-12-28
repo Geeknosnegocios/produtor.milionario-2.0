@@ -38,9 +38,6 @@ const suave = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const TrilhaAnimada = () => {
   const [vertical, setVertical] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
   const [ativo, setAtivo] = useState(0);
-  const [pausado, setPausado] = useState(false);
-  const parado = useRef(false);
-  parado.current = pausado;
   const caixa = useRef<HTMLDivElement>(null);
   const luz = useRef<SVGPathElement>(null);
   const guia = useRef<HTMLDivElement>(null);
@@ -80,7 +77,7 @@ const TrilhaAnimada = () => {
     let ultimo = 0;
     const ciclo = (TRECHO + PARADA) * modulos.length + 1200;
     const andar = (agora: number) => {
-      if (!parado.current) tempo = (tempo + Math.min(agora - (antes || agora), 60)) % ciclo;
+      tempo = (tempo + Math.min(agora - (antes || agora), 60)) % ciclo;
       antes = agora;
       const i = Math.min(Math.floor(tempo / (TRECHO + PARADA)), modulos.length - 1);
       const f = i === modulos.length - 1 ? 0 : suave(Math.min(Math.max((tempo - i * (TRECHO + PARADA) - PARADA) / TRECHO, 0), 1));
@@ -102,9 +99,6 @@ const TrilhaAnimada = () => {
     <div className="fpm-noite mt-14 overflow-hidden rounded-[18px] border border-[#28466f] px-4 py-8 sm:px-8">
       <div className="flex items-start justify-between gap-4">
         <h3 className="text-2xl font-extrabold text-white sm:text-3xl">A trilha nova, em 7 módulos</h3>
-        <button type="button" aria-pressed={pausado} onClick={() => setPausado(!pausado)} className="h-12 min-w-[92px] shrink-0 rounded-lg border border-[#31537f] bg-[#0b1b32] px-4 text-sm font-bold text-blue-100 transition-colors hover:border-blue-400 hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-300">
-          {pausado ? "Retomar" : "Pausar"}
-        </button>
       </div>
       <div ref={caixa} className="relative mx-auto mt-4 w-full max-w-[420px] lg:max-w-none" style={{ aspectRatio: `${plano.w} / ${plano.h}` }}>
         <svg viewBox={`0 0 ${plano.w} ${plano.h}`} className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">

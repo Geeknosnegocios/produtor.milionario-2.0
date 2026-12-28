@@ -16,13 +16,13 @@ const HeroSection = () => {
             <span className="mt-2 block text-[0.76em] leading-[1.1] text-blue-400">Com 11 agentes de IA trabalhando com você.</span>
           </h1>
         </div>
-        <div className="mb-8 mt-14 lg:mb-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:-translate-y-14 lg:self-center">
+        <p className="relative z-10 mt-5 max-w-xl text-lg leading-relaxed text-white/80 lg:col-start-1 lg:row-start-2 lg:mt-6 lg:self-start">
+          Um mapa de 10 etapas, do nicho até a campanha montada. Os agentes pesquisam, escrevem, programam e conferem. <strong className="font-semibold text-white">Você decide.</strong>
+        </p>
+        <div className="mb-8 mt-8 lg:mb-0 lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:mt-0 lg:-translate-y-14 lg:self-center">
           <MicroVsl />
         </div>
-        <div className="relative z-10 lg:col-start-1 lg:row-start-2">
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-            Um mapa de 10 etapas, do nicho até a campanha montada. Os agentes pesquisam, escrevem, programam e conferem. <strong className="font-semibold text-white">Você decide.</strong>
-          </p>
+        <div className="relative z-10 lg:col-start-1 lg:row-start-3">
           <div className="mt-8">
             <BookmarkButton
               size="xl"

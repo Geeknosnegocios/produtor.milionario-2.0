@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { AgenteId, agentes } from "@/lib/agentes";
 import ilha01 from "@/assets/trilha/ilha-01.webp";
@@ -30,7 +30,14 @@ const etapas: Etapa[] = [
 
 const EtapasSection = () => {
   const [atual, setAtual] = useState(0);
+  const [tocou, setTocou] = useState(0);
   const e = etapas[atual];
+
+  // No celular a etapa avança sozinha; tocar numa etapa reinicia a contagem.
+  useEffect(() => {
+    const t = setInterval(() => setAtual((a) => (a + 1) % etapas.length), 4500);
+    return () => clearInterval(t);
+  }, [tocou]);
 
   return (
     <section id="modules" className="scroll-mt-20 bg-[#020617] px-4 py-20 sm:px-6 sm:py-28">
@@ -41,13 +48,13 @@ const EtapasSection = () => {
         <p className="ty-lead mt-5 max-w-xl">Toque em cada etapa do mapa para ver quem trabalha nela e o que fica pronto.</p>
 
         <div className="mt-12 overflow-hidden rounded-2xl border border-blue-400/30 bg-[#081127] lg:grid lg:grid-cols-[300px_1fr]">
-          <ol className="flex overflow-x-auto border-b border-white/10 p-3 lg:block lg:border-b-0 lg:border-r">
+          <ol className="flex snap-x gap-1 overflow-x-auto scroll-smooth border-b border-white/10 p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:block lg:border-b-0 lg:border-r">
             {etapas.map((x, i) => (
               <li key={x.nome} className="shrink-0">
                 <button
                   type="button"
                   aria-pressed={i === atual}
-                  onClick={() => setAtual(i)}
+                  onClick={() => { setAtual(i); setTocou((n) => n + 1); }}
                   className={`flex w-[104px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-sm font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300 lg:w-full lg:flex-row lg:gap-3 lg:px-3 lg:text-left lg:text-base ${i === atual ? "bg-blue-600 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"}`}
                 >
                   <img src={x.img} alt="" width={400} height={400} loading="lazy" className={`h-12 w-12 object-contain ${i === atual ? "brightness-[.8]" : "brightness-[.6]"}`} />
@@ -57,7 +64,7 @@ const EtapasSection = () => {
             ))}
           </ol>
 
-          <div key={atual} className="grid items-center gap-6 p-6 sm:p-10 xl:grid-cols-[1.1fr_1fr]" aria-live="polite">
+          <div key={atual} className="grid items-center gap-4 p-5 sm:gap-6 sm:p-10 xl:grid-cols-[1.1fr_1fr]" aria-live="polite">
             <img src={e.img} alt="" width={400} height={400} className="fpm-surge mx-auto w-full max-w-[300px] brightness-[.6] lg:max-w-[440px]" />
             <div>
               <h3 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{e.nome}</h3>
@@ -67,13 +74,13 @@ const EtapasSection = () => {
               </p>
               <ul className="mt-7 flex flex-wrap gap-4">
                 {e.quem.map((id) => (
-                  <li key={id} className="w-[88px] text-center">
+                  <li key={id} className="w-[68px] text-center sm:w-[88px]">
                     <img src={agentes[id].img} alt="" width={520} height={520} className="w-full brightness-[.7]" />
                     <span className="mt-1 block text-sm font-semibold leading-tight text-white/85">{agentes[id].nome.replace("Geek ", "")}</span>
                   </li>
                 ))}
               </ul>
-              <button type="button" onClick={() => setAtual((atual + 1) % etapas.length)} className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold text-blue-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300">
+              <button type="button" onClick={() => { setAtual((atual + 1) % etapas.length); setTocou((n) => n + 1); }} className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold text-blue-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300">
                 {atual === etapas.length - 1 ? "Voltar ao começo" : "Próxima etapa"}
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </button>

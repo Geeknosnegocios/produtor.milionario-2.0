@@ -1,25 +1,35 @@
 import { Star, Users } from "lucide-react";
 import { AVALIACAO, ALUNOS } from "@/lib/oferta";
+import printMurilo from "@/assets/testimonials/testimonial-1.png";
+import printRaf from "@/assets/testimonials/testimonial-3.png";
 
 const estrelas = [0, 1, 2, 3, 4];
-const pilula = "flex min-h-12 items-center gap-2.5 rounded-full border border-[#28466f] bg-[#081127] px-4 py-2 text-sm font-semibold text-white sm:text-base";
+// Recorte CSS da foto de perfil dentro dos prints de depoimento (centro do avatar no print).
+const fotos = [
+  { src: printMurilo, x: 6, y: 59 },
+  { src: printRaf, x: 6, y: 86 },
+  { src: printMurilo, x: 6, y: 89 },
+];
+const pilula = "flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#28466f] bg-[#081127] px-4 py-2 text-sm font-semibold text-white sm:text-base";
 
-// Números vêm de src/lib/oferta.ts. Iniciais de quem aparece nos depoimentos da página.
+// Fotos recortadas dos prints de depoimento da própria página.
 const ProvaTopo = () => (
-  <ul className="mt-7 flex flex-wrap gap-3">
+  <ul className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:items-stretch lg:justify-start">
     <li className={pilula}>
       <span className="flex -space-x-2" aria-hidden="true">
-        {[["M", "bg-blue-600"], ["R", "bg-[#12356f]"], ["A", "bg-blue-800"]].map(([letra, cor]) => (
-          <span key={letra} className={`flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#081127] text-xs font-bold ${cor}`}>{letra}</span>
+        {fotos.map((foto, i) => (
+          <span key={i} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-[#081127] bg-[#12356f]">
+            <img src={foto.src} alt="" loading="lazy" className="absolute max-w-none" style={{ width: 256, left: 16 - (foto.x / 100) * 256, top: 16 - (foto.y / 100) * 379 }} />
+          </span>
         ))}
       </span>
-      <Users className="h-4 w-4 text-blue-400" aria-hidden="true" />
+      <Users className="h-4 w-4 shrink-0 text-blue-400" aria-hidden="true" />
       {ALUNOS} alunos
     </li>
     <li className={pilula}>
-      <span className="relative flex" aria-hidden="true">
+      <span className="relative flex shrink-0" aria-hidden="true">
         {estrelas.map((i) => <Star key={i} className="h-5 w-5 shrink-0 fill-white/15 text-transparent" />)}
-        <span className="fpm-estrelas absolute inset-y-0 left-0 flex overflow-hidden" style={{ width: `${(AVALIACAO.nota / 5) * 100}%` }}>
+        <span className="absolute inset-y-0 left-0 flex overflow-hidden" style={{ width: `${(AVALIACAO.nota / 5) * 100}%` }}>
           {estrelas.map((i) => <Star key={i} className="h-5 w-5 shrink-0 fill-yellow-400 text-yellow-400" />)}
         </span>
       </span>
