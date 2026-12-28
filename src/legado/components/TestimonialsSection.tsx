@@ -1,8 +1,8 @@
-import testimonial1 from "@/assets/testimonials/testimonial-1.png";
-import testimonial2 from "@/assets/testimonials/testimonial-2.png";
-import testimonial3 from "@/assets/testimonials/testimonial-3.png";
-import testimonial4 from "@/assets/testimonials/testimonial-4.png";
-import testimonial5 from "@/legado/assets/testimonials/testimonial-5.png";
+import testimonial1 from "@/assets/testimonials/testimonial-1.png?format=webp&quality=80";
+import testimonial2 from "@/assets/testimonials/testimonial-2.png?format=webp&quality=80";
+import testimonial3 from "@/assets/testimonials/testimonial-3.png?format=webp&quality=80";
+import testimonial4 from "@/assets/testimonials/testimonial-4.png?format=webp&quality=80";
+import testimonial5 from "@/legado/assets/testimonials/testimonial-5.png?format=webp&quality=80";
 
 const testimonials = [
   {

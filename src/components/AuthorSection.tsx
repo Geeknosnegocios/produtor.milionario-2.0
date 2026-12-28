@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Award, TrendingUp, Users, Zap, User, Sparkles, Trophy } from "lucide-react";
-import authorGeek from "@/assets/author-geek.png";
+import authorGeek from "@/assets/author-geek.png?format=webp&quality=80";
 
 const features = [
   {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Play, Sparkles, Volume2, Zap } from "lucide-react";
 import { MICRO_VSL } from "@/lib/oferta";
 import { agentes } from "@/lib/agentes";
@@ -16,6 +16,11 @@ const caixas = [
 // O YouTube só carrega depois do clique e começa do início, com som.
 const MicroVsl = () => {
   const [tocando, setTocando] = useState(false);
+  const [previaPronta, setPreviaPronta] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setPreviaPronta(true), 1200);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <div className={`relative mx-auto w-full ${vertical ? "max-w-[340px]" : "max-w-[720px]"}`}>
@@ -37,7 +42,7 @@ const MicroVsl = () => {
             className="group absolute inset-0 h-full w-full overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-4 focus-visible:outline-blue-300"
           >
             <img src={capa} alt="" width={1280} height={720} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
-            <video src={previa} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />
+            {previaPronta && <video src={previa} preload="auto" autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 h-full w-full object-cover motion-reduce:hidden" />}
             <span className="absolute inset-0 bg-black/60 transition-colors duration-300 group-hover:bg-black/45" />
             <span className="absolute left-1/2 top-1/2 h-[116px] w-[116px] -translate-x-1/2 -translate-y-1/2 sm:h-[168px] sm:w-[168px]">
               <span className="fpm-onda absolute inset-0 rounded-2xl bg-red-500/60" />

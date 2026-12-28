@@ -1,7 +1,7 @@
 import { Star, Users } from "lucide-react";
 import { AVALIACAO, ALUNOS } from "@/lib/oferta";
-import printMurilo from "@/assets/testimonials/testimonial-1.png";
-import printRaf from "@/assets/testimonials/testimonial-3.png";
+import printMurilo from "@/assets/testimonials/testimonial-1.png?format=webp&quality=80";
+import printRaf from "@/assets/testimonials/testimonial-3.png?format=webp&quality=80";
 
 const estrelas = [0, 1, 2, 3, 4];
 // Recorte CSS da foto de perfil dentro dos prints de depoimento (centro do avatar no print).
