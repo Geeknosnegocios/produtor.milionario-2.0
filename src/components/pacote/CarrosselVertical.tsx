@@ -31,7 +31,7 @@ const CarrosselVertical = ({ rotulo, titulo, texto, itens, sentido = "forward" }
   ]);
   const [atual, setAtual] = useState(0);
   const [emUso, setEmUso] = useState(false);
-  const andando = !emUso;
+  const andando = !emUso && !(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   useEffect(() => {
     if (!embla) return;
@@ -95,7 +95,7 @@ const CarrosselVertical = ({ rotulo, titulo, texto, itens, sentido = "forward" }
       </div>
       <div className="mt-5 flex justify-center">
         {itens.map((x, i) => (
-          <button key={x.id} type="button" aria-label={`Mostrar ${x.id}`} aria-current={i === atual} onClick={() => ir(() => embla?.scrollTo(i))} className="flex h-8 items-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300">
+          <button key={x.id} type="button" aria-label={`Mostrar ${x.id}`} aria-current={i === atual} onClick={() => ir(() => embla?.scrollTo(i))} className="flex min-h-11 min-w-8 items-center justify-center px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300">
             <span className={`h-[9px] rounded-full transition-[width,background-color] duration-300 ${i === atual ? "w-[27px] bg-blue-400" : "w-[9px] bg-[#355173]"}`} />
           </button>
         ))}

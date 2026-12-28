@@ -35,6 +35,7 @@ const EtapasSection = () => {
 
   // No celular a etapa avança sozinha; tocar numa etapa reinicia a contagem.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setAtual((a) => (a + 1) % etapas.length), 4500);
     return () => clearInterval(t);
   }, [tocou]);
