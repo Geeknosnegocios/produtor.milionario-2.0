@@ -21,11 +21,11 @@ const AulasSection = () => (
         158 aulas na Formação. <span className="fpm-2tom">Comece pelas 24 novas.</span>
       </h2>
 
-      <ul className="mt-12 grid grid-cols-3 gap-1.5 overflow-hidden rounded-2xl sm:flex sm:h-48">
+      <ul className="mt-12 grid h-32 grid-cols-3 items-stretch gap-1.5 overflow-hidden rounded-2xl sm:flex sm:h-48">
         {partes.map((p) => (
           <li key={p.nome} style={{ flexGrow: p.aulas }} className={`flex min-w-0 basis-0 flex-col justify-end p-3 sm:min-w-[18%] sm:p-6 ${p.cor}`}>
             <strong className="text-3xl font-extrabold leading-none tabular-nums sm:text-6xl">{p.aulas}</strong>
-            <span className="mt-2 break-words text-[13px] font-semibold leading-tight sm:text-lg">{p.nome}</span>
+            <span className="mt-2 whitespace-nowrap text-[11px] font-semibold leading-tight sm:text-lg">{p.nome}</span>
           </li>
         ))}
       </ul>

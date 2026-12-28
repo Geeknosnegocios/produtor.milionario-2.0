@@ -55,9 +55,9 @@ const EtapasSection = () => {
                   type="button"
                   aria-pressed={i === atual}
                   onClick={() => { setAtual(i); setTocou((n) => n + 1); }}
-                  className={`flex w-[104px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-sm font-semibold leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300 lg:w-full lg:flex-row lg:gap-3 lg:px-3 lg:text-left lg:text-base ${i === atual ? "bg-blue-600 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"}`}
+                  className={`flex w-[86px] flex-col items-center gap-1 rounded-xl px-2 py-2 text-center text-xs font-semibold sm:text-sm leading-tight transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-300 lg:w-full lg:flex-row lg:gap-3 lg:px-3 lg:text-left lg:text-base ${i === atual ? "bg-blue-600 text-white" : "text-white/75 hover:bg-white/5 hover:text-white"}`}
                 >
-                  <img src={x.img} alt="" width={400} height={400} loading="lazy" className={`h-12 w-12 object-contain ${i === atual ? "brightness-[.8]" : "brightness-[.6]"}`} />
+                  <img src={x.img} alt="" width={400} height={400} loading="lazy" className={`h-9 w-9 object-contain sm:h-12 sm:w-12 ${i === atual ? "brightness-[.8]" : "brightness-[.6]"}`} />
                   <span>{i + 1}. {x.nome}</span>
                 </button>
               </li>
@@ -65,14 +65,14 @@ const EtapasSection = () => {
           </ol>
 
           <div key={atual} className="grid items-center gap-4 p-5 sm:gap-6 sm:p-10 xl:grid-cols-[1.1fr_1fr]" aria-live="polite">
-            <img src={e.img} alt="" width={400} height={400} className="fpm-surge mx-auto w-full max-w-[300px] brightness-[.6] lg:max-w-[440px]" />
+            <img src={e.img} alt="" width={400} height={400} className="fpm-surge mx-auto w-full max-w-[170px] brightness-[.6] sm:max-w-[300px] lg:max-w-[440px]" />
             <div>
-              <h3 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl">{e.nome}</h3>
-              <p className="mt-5 flex gap-3 text-lg leading-snug text-white/85">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-300">Etapa {atual + 1} de {etapas.length}</p><h3 className="mt-1 text-2xl font-extrabold leading-tight text-white sm:text-4xl">{e.nome}</h3>
+              <p className="mt-3 flex gap-3 text-base leading-snug text-white/85 sm:mt-5 sm:text-lg">
                 <Check className="mt-0.5 h-6 w-6 shrink-0 text-blue-400" aria-hidden="true" />
                 {e.fim}
               </p>
-              <ul className="mt-7 flex flex-wrap gap-4">
+              <ul className="mt-5 flex flex-wrap gap-3 sm:mt-7 sm:gap-4">
                 {e.quem.map((id) => (
                   <li key={id} className="w-[68px] text-center sm:w-[88px]">
                     <img src={agentes[id].img} alt="" width={520} height={520} className="w-full brightness-[.7]" />

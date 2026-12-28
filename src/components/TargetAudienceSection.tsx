@@ -27,7 +27,7 @@ const TargetAudienceSection = () => (
       </h2>
       <ul className="-mx-4 mt-12 flex snap-x snap-mandatory gap-[18px] overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
         {forYou.map((p, i) => (
-          <li key={p.title} className="w-[82%] shrink-0 snap-center sm:w-auto">
+          <li key={p.title} className="w-[78%] shrink-0 snap-center sm:w-auto">
             <CartaoGeek rodape={`Ponto ${i + 1}`} nome={p.title} texto={p.text}>
               <img src={p.img} alt="" width={760} height={760} loading="lazy" className="fpm-some absolute inset-x-0 top-0 aspect-square brightness-[.6] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
             </CartaoGeek>

@@ -10,13 +10,13 @@ type CartaoProps = { etiqueta?: string; rodape: string; nome: string; texto: str
 
 // Cartão da página da Black Friday: arte sangrando no fundo e texto embaixo.
 export const CartaoGeek = ({ etiqueta, rodape, nome, texto, children, className }: CartaoProps) => (
-  <article className={cn("group relative h-[390px] overflow-hidden rounded-[18px] border border-[#28466f] bg-[#071225] transition-colors duration-300 hover:border-blue-400 sm:h-[470px]", className)}>
+  <article className={cn("group relative h-[340px] overflow-hidden rounded-[18px] border border-[#28466f] bg-[#071225] transition-colors duration-300 hover:border-blue-400 sm:h-[470px]", className)}>
     {children}
     <div className="fpm-sombra absolute inset-0" />
     {etiqueta && <p className="absolute left-6 top-6 font-mono text-xs font-bold uppercase tracking-wider text-blue-100">{etiqueta}</p>}
-    <div className="absolute inset-x-0 bottom-0 min-h-[178px] border-t border-blue-300/20 p-6">
+    <div className="absolute inset-x-0 bottom-0 min-h-[148px] border-t border-blue-300/20 p-5 sm:min-h-[178px] sm:p-6">
       <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-300">{rodape}</p>
-      <h3 className="mt-2 text-[1.35rem] font-extrabold leading-tight text-white">{nome}</h3>
+      <h3 className="mt-2 text-xl font-extrabold leading-tight text-white sm:text-[1.35rem]">{nome}</h3>
       <p className="mt-2 leading-snug text-[#c5d3e8]">{texto}</p>
     </div>
   </article>

@@ -7,7 +7,7 @@ const estrelas = [0, 1, 2, 3, 4];
 // Recorte CSS da foto de perfil dentro dos prints de depoimento (centro do avatar no print).
 const fotos = [
   { src: printMurilo, x: 6, y: 59 },
-  { src: printRaf, x: 6, y: 86 },
+  { src: printRaf, x: 6, y: 84 },
   { src: printMurilo, x: 6, y: 89 },
 ];
 const pilula = "flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#28466f] bg-[#081127] px-4 py-2 text-sm font-semibold text-white sm:text-base";
@@ -19,7 +19,7 @@ const ProvaTopo = () => (
       <span className="flex -space-x-2" aria-hidden="true">
         {fotos.map((foto, i) => (
           <span key={i} className="relative h-8 w-8 overflow-hidden rounded-full border-2 border-[#081127] bg-[#12356f]">
-            <img src={foto.src} alt="" loading="lazy" className="absolute max-w-none" style={{ width: 256, left: 16 - (foto.x / 100) * 256, top: 16 - (foto.y / 100) * 379 }} />
+            <img src={foto.src} alt="" loading="lazy" className="absolute max-w-none" style={{ width: 470, left: 16 - (foto.x / 100) * 470, top: 16 - (foto.y / 100) * 697 }} />
           </span>
         ))}
       </span>

@@ -21,7 +21,7 @@ const modulos = [
 type Ponto = { x: number; y: number };
 // Deitada no computador, em pé no celular.
 const deitada = { w: 1200, h: 590, pontos: modulos.map((_, i): Ponto => ({ x: 95 + i * 168, y: i % 2 ? 225 : 375 })) };
-const emPe = { w: 360, h: 1310, pontos: modulos.map((_, i): Ponto => ({ x: i % 2 ? 268 : 92, y: 130 + i * 180 })) };
+const emPe = { w: 360, h: 980, pontos: modulos.map((_, i): Ponto => ({ x: i % 2 ? 268 : 92, y: 95 + i * 132 })) };
 
 const curva = (p: Ponto[], vertical: boolean) =>
   p.slice(1).reduce((d, b, i) => {
@@ -118,7 +118,7 @@ const TrilhaAnimada = () => {
                   width={400}
                   height={400}
                   loading="lazy"
-                  className={`absolute w-[42%] -translate-x-1/2 -translate-y-1/2 transition-[filter,scale] duration-500 ease-out lg:w-[14%] ${i === ativo ? "scale-110" : ""} ${aceso ? "brightness-[.6]" : "brightness-[.3] saturate-0"}`}
+                  className={`absolute w-[36%] -translate-x-1/2 -translate-y-1/2 transition-[filter,scale] duration-500 ease-out lg:w-[14%] ${i === ativo ? "scale-110" : ""} ${aceso ? "brightness-[.6]" : "brightness-[.3] saturate-0"}`}
                   style={{ left: `${(p.x / plano.w) * 100}%`, top: `${(p.y / plano.h) * 100}%` }}
                 />
                 <div
