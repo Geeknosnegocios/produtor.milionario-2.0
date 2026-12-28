@@ -17,6 +17,16 @@
     }
   },
   "rewrites": [
-    { "source": "/((?!api/|assets/|bf-capture/).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|assets/|bf-capture/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/yt/:canal/:video/:origem",
+      "destination": "/?utm_source=youtube&utm_medium=:origem&utm_campaign=:canal&utm_content=:video",
+      "permanent": false
+    }
   ]
 }
